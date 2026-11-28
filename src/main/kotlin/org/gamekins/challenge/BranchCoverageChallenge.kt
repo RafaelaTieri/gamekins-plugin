@@ -45,21 +45,9 @@ class BranchCoverageChallenge(data: Challenge.ChallengeGenerationData)
 
     init {
         codeSnippet = LineCoverageChallenge.createCodeSnippet(details, lineNumber,  data.parameters.workspace)
-        val split = data.line!!.attr("title").split(" ".toRegex())
-        when {
-            split.isEmpty() || (split.size == 1 && split[0].isBlank()) -> {
-                currentCoveredBranches = 0
-                maxCoveredBranches = 1
-            }
-            data.line!!.attr("class").startsWith("pc bpc") -> {
-                currentCoveredBranches = split[2].toInt() - split[0].toInt()
-                maxCoveredBranches = split[2].toInt()
-            }
-            else -> {
-                currentCoveredBranches = 0
-                maxCoveredBranches = split[1].toInt()
-            }
-        }
+        val branches = branchCoverage(data.line!!)
+        currentCoveredBranches = branches?.first ?: 0
+        maxCoveredBranches = branches?.second ?: 1
     }
 
     override fun equals(other: Any?): Boolean {
@@ -105,7 +93,7 @@ class BranchCoverageChallenge(data: Challenge.ChallengeGenerationData)
 
     /**
      * Checks whether the [BranchCoverageChallenge] is solvable if the [run] was in the branch (taken from
-     * [parameters]), where it has been generated. The line must not be covered and still be in the class.
+     * [parameters]), where it has been generated. Its mapped condition and branch count must still exist.
      * The workspace is the folder with the code and execution rights, and the [listener] reports the events to the
      * console output of Jenkins.
      */
@@ -113,9 +101,10 @@ class BranchCoverageChallenge(data: Challenge.ChallengeGenerationData)
         if (details.parameters.branch != parameters.branch) return true
         if (!details.update(parameters).filesExists()) return false
 
-        if (GumTree.findMapping(sourceCode,
-                "${details.packageName}.${details.fileName}",
-                "${details.fileName}.${details.fileExtension}", lineNumber, parameters) == 0) return false
+        val mappedLine = GumTree.findMapping(sourceCode,
+            "${details.packageName}.${details.fileName}",
+            "${details.fileName}.${details.fileExtension}", lineNumber, parameters)
+        if (mappedLine == 0) return false
 
         val jacocoSourceFile = JacocoUtil.calculateCurrentFilePath(parameters.workspace, details.jacocoSourceFile,
             details.parameters.remote)
@@ -125,9 +114,9 @@ class BranchCoverageChallenge(data: Challenge.ChallengeGenerationData)
 
         val document = JacocoUtil.generateDocument(jacocoSourceFile, jacocoCSVFile, listener) ?: return false
 
-        val elements = document.select("span." + "pc")
-
-        return elements.any { replaceSpecialEntities(it.text().trim()) == replaceSpecialEntities(lineContent.trim()) }
+        val element = findLine(document, mappedLine) ?: return false
+        // A fully covered line is still a valid target; checkSolved runs before checkSolvable.
+        return branchCoverage(element)?.second == maxCoveredBranches
     }
 
     /**
@@ -136,8 +125,9 @@ class BranchCoverageChallenge(data: Challenge.ChallengeGenerationData)
      * reports the events to the console output of Jenkins.
      */
     override fun isSolved(parameters: Constants.Parameters, run: Run<*, *>, listener: TaskListener): Boolean {
+        if (details.parameters.branch != parameters.branch) return false
         details.update(parameters)
-        updateLine(parameters, parameters.workspace)
+        if (!updateLine(parameters, parameters.workspace)) return false
 
         val jacocoSourceFile = JacocoUtil.getJacocoFileInMultiBranchProject(run, parameters,
             JacocoUtil.calculateCurrentFilePath(parameters.workspace, details.jacocoSourceFile,
@@ -148,15 +138,8 @@ class BranchCoverageChallenge(data: Challenge.ChallengeGenerationData)
 
         val document = JacocoUtil.generateDocument(jacocoSourceFile, jacocoCSVFile, listener) ?: return false
 
-        val elements = document.select("span." + "fc")
-        elements.addAll(document.select("span." + "pc"))
-        for (element in elements) {
-            if (element.text().trim() == lineContent.trim() && element.attr("id").substring(1).toInt() == lineNumber) {
-                return setSolved(element, jacocoCSVFile)
-            }
-        }
-
-        return false
+        val element = findLine(document, lineNumber) ?: return false
+        return setSolved(element, jacocoCSVFile)
     }
 
     override fun isToolTip(): Boolean {
@@ -181,20 +164,11 @@ class BranchCoverageChallenge(data: Challenge.ChallengeGenerationData)
      * coverage if solved.
      */
     private fun setSolved(element: Element, jacocoCSVFile: FilePath): Boolean {
-        val split = element.attr("title").split(" ".toRegex())
-        val title = split[0]
-        if (split.size >= 4 && split[3] == "missed.") return false
-        if (title != "All" && title != ""
-            && maxCoveredBranches > 1 && maxCoveredBranches - title.toInt() <= currentCoveredBranches) {
-            return false
-        }
-
-        solvedCoveredBranches = when (title) {
-            "All" -> maxCoveredBranches
-            "" -> maxCoveredBranches
-            else -> maxCoveredBranches - title.toInt()
-        }
-        super.setSolved(System.currentTimeMillis())
+        if (element.attr("class").split(' ').none { it == "fc" || it == "pc" }) return false
+        val branches = branchCoverage(element) ?: return false
+        if (branches.second != maxCoveredBranches || branches.first <= currentCoveredBranches) return false
+        solvedCoveredBranches = branches.first
+        if (getSolved() == 0L) super.setSolved(System.currentTimeMillis())
         solvedCoverage = JacocoUtil.getCoverageInPercentageFromJacoco(details.fileName, jacocoCSVFile)
         return true
     }
@@ -210,19 +184,42 @@ class BranchCoverageChallenge(data: Challenge.ChallengeGenerationData)
      * Updates [lineNumber], [lineContent], [sourceCode] and [codeSnippet] based on the GumTree implementation if
      * there was a change since the last build.
      */
-    private fun updateLine(parameters: Constants.Parameters, workspace: FilePath) {
+    private fun updateLine(parameters: Constants.Parameters, workspace: FilePath): Boolean {
         val newLineNumber = GumTree.findMapping(sourceCode,
             "${details.packageName}.${details.fileName}",
             "${details.fileName}.${details.fileExtension}", lineNumber, parameters)
-        if (newLineNumber == 0) return
-        lineNumber = newLineNumber
+        if (newLineNumber == 0) return false
         val javaHtmlPath = JacocoUtil.calculateCurrentFilePath(
             workspace, details.jacocoSourceFile, details.parameters.remote
         )
-        if (!javaHtmlPath.exists()) return
-        lineContent = JacocoUtil.getLinesInRange(javaHtmlPath, lineNumber, 0).first
+        if (!javaHtmlPath.exists()) return false
+        val element = findLine(JacocoUtil.generateDocument(javaHtmlPath), newLineNumber) ?: return false
+        // Preserve the target's content; a mapped but edited/deleted condition is not coverage progress.
+        lineNumber = newLineNumber
+        lineContent = replaceSpecialEntities(element.text()).trim()
         codeSnippet = LineCoverageChallenge.createCodeSnippet(details, lineNumber, workspace)
-        sourceCode = generateCompilationUnit(details.parameters,
+        sourceCode = generateCompilationUnit(parameters,
             "${details.packageName}.${details.fileName}", "${details.fileName}.${details.fileExtension}")
+        return true
+    }
+
+    private fun findLine(document: org.jsoup.nodes.Document, number: Int): Element? =
+        listOf("fc", "pc", "nc").asSequence().flatMap { document.select("span.$it").asSequence() }
+            .firstOrNull { it.attr("id") == "L$number" &&
+                replaceSpecialEntities(it.text()).trim() == replaceSpecialEntities(lineContent).trim() }
+
+    /** JaCoCo branch counters, independent of instruction coverage and HTML attribute order. */
+    private fun branchCoverage(element: Element): kotlin.Pair<Int, Int>? {
+        val title = element.attr("title").trim()
+        val partial = Regex("(\\d+) of (\\d+) branches missed\\.").matchEntire(title)
+        if (partial != null) {
+            val missed = partial.groupValues[1].toIntOrNull() ?: return null
+            val total = partial.groupValues[2].toIntOrNull() ?: return null
+            if (total <= 0 || missed !in 0..total) return null
+            return kotlin.Pair(total - missed, total)
+        }
+        val all = Regex("All (\\d+) branches (missed|covered)\\.").matchEntire(title) ?: return null
+        val total = all.groupValues[1].toIntOrNull()?.takeIf { it > 0 } ?: return null
+        return kotlin.Pair(if (all.groupValues[2] == "covered") total else 0, total)
     }
 }

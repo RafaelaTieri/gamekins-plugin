@@ -203,7 +203,14 @@ class GamePublisher @DataBoundConstructor constructor(@set:DataBoundSetter var j
         parameters.pitConfiguration = build.project.getProperty(GameJobProperty::class.java)
             .pitConfiguration
         parameters.showPitOutput = build.project.getProperty(GameJobProperty::class.java).showPitOutput
-        executePublisher(build, parameters, build.result, listener)
+        parameters.pitExecution = org.gamekins.util.PitExecutionContext(launcher, build.getEnvironment(listener),
+            (build.project as? hudson.model.Project<*, *>)?.buildersList
+                ?.filterIsInstance<hudson.tasks.Maven>()?.firstOrNull()?.maven)
+        try {
+            executePublisher(build, parameters, build.result, listener)
+        } finally {
+            parameters.pitExecution = null // Challenges retain Parameters, not the build's launcher/environment.
+        }
         return true
     }
 
@@ -263,6 +270,11 @@ class GamePublisher @DataBoundConstructor constructor(@set:DataBoundSetter var j
                 .showPitOutput
         }
 
-        executePublisher(run, parameters, run.result, listener)
+        parameters.pitExecution = org.gamekins.util.PitExecutionContext(launcher, env)
+        try {
+            executePublisher(run, parameters, run.result, listener)
+        } finally {
+            parameters.pitExecution = null
+        }
     }
 }

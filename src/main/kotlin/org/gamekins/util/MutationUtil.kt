@@ -30,7 +30,8 @@ import org.gamekins.util.Constants.Mutation.SHIFT_LEFT
 import org.gamekins.util.Constants.Mutation.SHIFT_RIGHT
 import org.gamekins.util.Constants.Parameters
 import org.gamekins.util.MutationUtil.Mutator.*
-import java.io.File
+import java.util.concurrent.locks.ReentrantLock
+import kotlin.concurrent.withLock
 
 /**
  * Util object for mutation with PIT.
@@ -40,6 +41,9 @@ import java.io.File
  */
 object MutationUtil {
     
+    // Serialize PIT modifications of the same workspace within this controller.
+    private val pomLocks = Array(64) { ReentrantLock() }
+
     const val MUTATOR_PACKAGE = "org.pitest.mutationtest.engine.gregor.mutators"
 
     /**
@@ -49,10 +53,19 @@ object MutationUtil {
      */
     @JvmStatic
     fun executePIT(fileDetails: SourceFileDetails, parameters: Parameters, listener: TaskListener = TaskListener.NULL)
-    : Boolean {
+    : Boolean = pomLocks[(parameters.workspace.remote.hashCode() and Int.MAX_VALUE) % pomLocks.size].withLock {
+        executePITWithRunner(fileDetails, parameters, listener) { PitMavenRunner.execute(parameters, listener) }
+    }
+
+    internal fun executePITWithRunner(fileDetails: SourceFileDetails, parameters: Parameters,
+                                      listener: TaskListener, run: () -> Boolean): Boolean {
         val pom = FilePath(parameters.workspace.channel, "${parameters.workspace.remote}/pom.xml")
-        if (!pom.exists()) return false
-        val oldPomContent = pom.readToString()
+        if (!pom.exists()) {
+            listener.logger.println("[Gamekins] PIT unavailable: no pom.xml in ${parameters.workspace.remote}")
+            return false
+        }
+        val original = pom.read().use { it.readBytes() }
+        val oldPomContent = original.toString(Charsets.UTF_8)
         val regexPIT = ("<plugin>\\s*<groupId>org.pitest</groupId>\\s*<artifactId>pitest-maven</artifactId>" +
                 "[\\s\\S]*?(?=</plugin>)").toRegex()
         val regexPluginManagement = "</plugins>\\s*(?=</pluginManagement>)".toRegex()
@@ -67,17 +80,24 @@ object MutationUtil {
         newPomContent = newPomContent
             .replace("{package}", fileDetails.packageName)
             .replace("{class}", fileDetails.fileName)
-        pom.write(newPomContent, null)
-        //TODO: Does not work on remote runners
-        val process = ProcessBuilder(listOf("mvn", "-B", "pitest:mutationCoverage"))
-            .directory(File(parameters.workspace.remote))
-            .redirectErrorStream(true)
-            .start()
-        val output = process.inputStream.bufferedReader().readText()
-        if (output.contains("BUILD FAILURE")) return false
-        if (parameters.showPitOutput) listener.logger.println(output)
-        pom.write(oldPomContent, null)
-        return true
+        if (newPomContent == oldPomContent && !oldPomContent.contains(regexPIT)) {
+            throw java.io.IOException("Cannot configure PIT: pom.xml has no build/plugins section")
+        }
+        var failure: Throwable? = null
+        try {
+            pom.write(newPomContent, "UTF-8")
+            return run()
+        } catch (e: Throwable) {
+            failure = e
+            throw e
+        } finally {
+            try {
+                pom.write().use { it.write(original) }
+            } catch (restore: Exception) {
+                listener.error("PIT could not restore pom.xml in ${parameters.workspace.remote}: ${restore.message}")
+                if (failure != null) failure.addSuppressed(restore) else throw restore
+            }
+        }
     }
 
     fun getAllAliveMutantsOfClass(fileDetails: SourceFileDetails, parameters: Parameters, listener: TaskListener)

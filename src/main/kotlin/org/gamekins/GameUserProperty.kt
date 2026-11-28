@@ -26,6 +26,12 @@ import org.gamekins.achievement.Achievement
 import org.gamekins.achievement.BadgeAchievement
 import org.gamekins.achievement.ProgressAchievement
 import org.gamekins.challenge.CoverageChallenge
+import org.gamekins.gamapi.GamApiCompletionSource
+import org.gamekins.gamapi.GamApiBadgesReader
+import org.gamekins.gamapi.GamApiJobProperty
+import jenkins.model.Jenkins
+import hudson.util.HttpResponses
+import org.springframework.security.access.AccessDeniedException
 import org.gamekins.challenge.quest.Quest
 import org.gamekins.questtask.QuestTask
 import org.gamekins.util.Constants
@@ -47,6 +53,44 @@ import kotlin.collections.HashMap
  */
 class GameUserProperty : UserProperty(), Action, StaplerProxy {
 
+    /** Profile navigation includes readable participating jobs, including disabled integrations. */
+    fun getGamApiParticipantProjects(): List<String> {
+        Jenkins.get().checkPermission(Jenkins.READ)
+        return participation.keys.filter { name ->
+            try {
+                Jenkins.get().getItemByFullName(name, Job::class.java)?.hasPermission(Item.READ) == true
+            } catch (e: AccessDeniedException) { false }
+        }.sorted()
+    }
+
+    /** Only advertise participating jobs the viewer may read; never choose a global default job. */
+    fun getGamApiBadgeProjects(): List<String> {
+        Jenkins.get().checkPermission(Jenkins.READ)
+        return participation.keys.filter { name ->
+            try {
+                val job = Jenkins.get().getItemByFullName(name, Job::class.java)
+                job?.hasPermission(Item.READ) == true && job.getProperty(GamApiJobProperty::class.java)?.enabled == true
+            } catch (e: AccessDeniedException) { false }
+        }.sorted()
+    }
+
+    /** A profile read using the selected job's configuration and this profile's actor identity. */
+    fun doGamApiBadges(@QueryParameter projectName: String?): HttpResponse {
+        Jenkins.get().checkPermission(Jenkins.READ)
+        val job = projectName?.takeIf { it.isNotBlank() }?.let {
+            Jenkins.get().getItemByFullName(it, Job::class.java)
+        }
+        job?.checkPermission(Item.READ)
+        val result = when {
+            job == null -> GamApiBadgesReader.Result(GamApiBadgesReader.State.MISSING_CONFIGURATION)
+            !isParticipating(job.fullName) -> GamApiBadgesReader.Result(GamApiBadgesReader.State.NOT_PARTICIPANT)
+            else -> GamApiBadgesReader.shared.read(job, user)
+        }
+        return HttpResponses.okJSON(mapOf("state" to result.state.name, "text" to result.text,
+            "badges" to result.badges.map { mapOf("badgeIri" to it.badgeIri, "name" to it.name,
+                "description" to it.description, "earnedAt" to it.earnedAt) }))
+    }
+
     private var completedAchievements: HashMap<String, CopyOnWriteArrayList<Achievement>> = HashMap()
     private val completedChallenges: HashMap<String, CopyOnWriteArrayList<Challenge>> = HashMap()
     private var completedQuests: HashMap<String, CopyOnWriteArrayList<Quest>> = HashMap()
@@ -62,7 +106,7 @@ class GameUserProperty : UserProperty(), Action, StaplerProxy {
     private val pseudonym: UUID = UUID.randomUUID()
     private val rejectedChallenges: HashMap<String, CopyOnWriteArrayList<Pair<Challenge, String>>> = HashMap()
     private var rejectedQuests: HashMap<String, CopyOnWriteArrayList<Pair<Quest, String>>> = HashMap()
-    //TODO: Remove score
+    // Frozen historical XML snapshot; never a live balance.
     private val score: HashMap<String, Int> = HashMap()
     private var sendNotifications: Boolean = true
     private var storedChallenges: HashMap<String, CopyOnWriteArrayList<Challenge>> = HashMap()
@@ -73,16 +117,53 @@ class GameUserProperty : UserProperty(), Action, StaplerProxy {
     private var sentChallengesCount: HashMap<String, Int> = HashMap()
     private var receivedChallengesCount: HashMap<String, Int> = HashMap()
 
+    // Nullable for user XML saved before GamAPI integration. No historical challenges are imported.
+    private var gamApiCompletionSources: CopyOnWriteArrayList<GamApiCompletionSource>? = null
+    @Transient internal var gamApiSourcesNeedSave: Boolean = false
+        private set
+
+    fun getGamApiCompletionSources(): List<GamApiCompletionSource> = synchronized(user) {
+        gamApiCompletionSources?.toList().orEmpty()
+    }
+
+    /** User.save() takes this same monitor, so it cannot serialize a partial transition. */
+    internal fun recordGamApiCompletion(source: GamApiCompletionSource): Boolean = synchronized(user) {
+        require(source.userId == user.id)
+        val challenges = currentChallenges[source.projectName] ?: return@synchronized false
+        if (challenges.none { it === source.challengeInstance() } ||
+            gamApiCompletionSources?.any { it.challengeInstance() === source.challengeInstance() } == true) return@synchronized false
+        val sources = gamApiCompletionSources ?: CopyOnWriteArrayList<GamApiCompletionSource>().also {
+            gamApiCompletionSources = it
+        }
+        sources.add(source)
+        completedChallenges.computeIfAbsent(source.projectName) { CopyOnWriteArrayList() }.add(source.challengeInstance())
+        challenges.removeIf { it === source.challengeInstance() }
+        gamApiSourcesNeedSave = true
+        true
+    }
+
+    internal fun updateGamApiCompletionSource(source: GamApiCompletionSource) = synchronized(user) {
+        val sources = gamApiCompletionSources ?: error("Missing GamAPI source")
+        val index = sources.indexOfFirst { it.completionId == source.completionId }
+        require(index >= 0 && sources[index].statementJson == null)
+        sources[index] = source
+        gamApiSourcesNeedSave = true
+    }
+
+    internal fun confirmGamApiSourcesSaved() { gamApiSourcesNeedSave = false }
+
     /**
-     * Adds an additional [score] to one project [projectName], since one user can participate in multiple projects.
+     * Retired local grant API. The persisted score field is historical only.
      */
+    @Deprecated("Local rewards are retired; retained for binary compatibility, not for granting points")
     fun addScore(projectName: String, score: Int) {
-        this.score[projectName] = this.score[projectName]!! + score
+        throw UnsupportedOperationException("Local rewards are retired; use GamAPI rewards")
     }
 
     /**
      * Sets an [achievement] of project [projectName] to complete and removes it from the [unsolvedAchievements].
      */
+    @Deprecated("Historical state compatibility only; active granting is retired")
     fun completeAchievement(projectName: String, achievement: Achievement) {
         completedAchievements.computeIfAbsent(projectName) { CopyOnWriteArrayList() }
         val completedAchievements = completedAchievements[projectName]!!
@@ -373,13 +454,11 @@ class GameUserProperty : UserProperty(), Action, StaplerProxy {
     }
 
     /**
-     * Returns the score of the user by [projectName].
+     * Retired derived local balance API. Query GamAPI instead.
      */
+    @Deprecated("Local balances are retired; query GamAPI instead")
     fun getScore(projectName: String): Int {
-        if (isParticipating(projectName) && score[projectName] == null) {
-            score[projectName] = 0
-        }
-        return completedChallenges[projectName]!!.sumOf { it.getScore() }.plus(completedQuestTasks[projectName]!!.sumOf { it.getScore() })
+        throw UnsupportedOperationException("Local rewards are retired; use GamAPI rewards")
     }
 
     override fun getTarget(): Any? {
@@ -535,7 +614,9 @@ class GameUserProperty : UserProperty(), Action, StaplerProxy {
     fun printToXML(projectName: String, indentation: String): String {
         val print = StringBuilder()
         print.append(indentation).append("<User id=\"").append(pseudonym).append("\" project=\"")
-                .append(projectName).append("\" score=\"").append(getScore(projectName)).append("\">\n")
+                .append(projectName).append("\" rewardAuthority=\"GamAPI\">\n")
+        print.append(indentation).append("    <HistoricalLocalRewards frozen=\"true\" storedScore=\"")
+            .append(score[projectName]).append("\"/>\n")
 
         print.append(indentation).append("    <CurrentChallenges count=\"")
                 .append(getCurrentChallenges(projectName).size).append("\">\n")
@@ -607,12 +688,12 @@ class GameUserProperty : UserProperty(), Action, StaplerProxy {
         }
         print.append(indentation).append("    </CompletedQuestTasks>\n")
 
-        print.append(indentation).append("    <Achievements count=\"")
+        print.append(indentation).append("    <HistoricalLocalAchievements count=\"")
             .append(getCompletedAchievements(projectName).size).append("\">\n")
         for (achievement in completedAchievements[projectName]!!) {
             print.append(achievement.printToXML("$indentation        ")).append("\n")
         }
-        print.append(indentation).append("    </Achievements>\n")
+        print.append(indentation).append("    </HistoricalLocalAchievements>\n")
 
         print.append(indentation).append("</User>")
         return print.toString()
@@ -653,25 +734,8 @@ class GameUserProperty : UserProperty(), Action, StaplerProxy {
             progressAchievements = hashMapOf()
         }
 
-        //Add new achievements and remove deleted ones that have not been solved before
-        participation.keys.forEach { project ->
-            GamePublisherDescriptor.achievements
-                .filter { !completedAchievements[project]!!.contains(it)
-                        && !unsolvedAchievements[project]!!.contains(it) }
-                .forEach { unsolvedAchievements[project]!!.add(it.clone()) }
-            GamePublisherDescriptor.progressAchievements
-                .filter { !progressAchievements[project]!!.contains(it) }
-                .forEach { progressAchievements[project]!!.add(it.clone()) }
-            GamePublisherDescriptor.badgeAchievements
-                .filter { !badgeAchievements[project]!!.contains(it) }
-                .forEach { badgeAchievements[project]!!.add(it.clone()) }
-            unsolvedAchievements[project]!!.removeIf { !GamePublisherDescriptor.achievements.contains(it) }
-            progressAchievements[project]!!.removeIf { it.progress <= 0 && !GamePublisherDescriptor.progressAchievements.contains(it) }
-            badgeAchievements[project]!!.removeIf { it.badgeCounts.all { badgeCount -> badgeCount <= 0 } && !GamePublisherDescriptor.badgeAchievements.contains(it) }
-        }
-
-        //Update achievements with changed fullyQualifiedFunctionName or secret
-        updateAchievements()
+        // Freeze historical definitions and grants verbatim. Loading a user must not
+        // reconcile old rewards with today's local catalog or delete legacy records.
 
         storedChallenges.forEach { (p, challenges) ->
             val coverageChallenges = ArrayList(challenges.filterIsInstance<CoverageChallenge>())
@@ -873,7 +937,7 @@ class GameUserProperty : UserProperty(), Action, StaplerProxy {
     override fun setUser(u: User) {
         user = u
         if (gitNames == null) gitNames = computeInitialGitNames()
-        if (!PropertyUtil.realUser(user)) unsolvedAchievements = hashMapOf()
+        // Keep historical records even when a user is not currently a participant.
     }
 
     /**

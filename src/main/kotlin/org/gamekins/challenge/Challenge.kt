@@ -91,6 +91,7 @@ interface Challenge {
     fun getName(): String
 
     /**
+     * Legacy metadata only, retained for compatibility. Never a current reward or balance.
      * Returns the score for the specific [Challenge].
      */
     fun getScore(): Int

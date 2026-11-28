@@ -49,15 +49,22 @@ object ChallengeFactory {
     /**
      * Chooses the type of [Challenge] to be generated.
      */
-    private fun chooseChallengeType(): Class<out Challenge> {
+    private fun chooseChallengeType(files: List<FileDetails>,
+                                    attempted: Map<Class<out Challenge>, List<FileDetails>>): Class<out Challenge>? {
         val weightList = arrayListOf<Class<out Challenge>>()
         val challengeTypes = GamePublisherDescriptor.challenges
         challengeTypes.forEach { (clazz, weight) ->
+            if (weight <= 0) return@forEach
+            val available = files.filterNot { attempted[clazz]?.contains(it) == true }
+            if (available.isEmpty()) return@forEach
+            if (clazz.superclass == CoverageChallenge::class.java && available.filterIsInstance<SourceFileDetails>()
+                    .none { it.coverage < 1.0 && it.filesExists() }) return@forEach
+            if (clazz == MutationChallenge::class.java && available.none { it is SourceFileDetails }) return@forEach
             (0 until weight).forEach { _ ->
                 weightList.add(clazz)
             }
         }
-        return weightList[Random.nextInt(weightList.size)]
+        return if (weightList.isEmpty()) null else weightList[Random.nextInt(weightList.size)]
     }
 
     /**
@@ -141,7 +148,8 @@ object ChallengeFactory {
      * With a probability of 10% a new [TestChallenge] is generated to keep the user motivated. Otherwise a class
      * is selected by the Rank Selection algorithm from the pool of [files], where the [user] has changed something
      * in his last commits. It is being attempted five times to generate a [CoverageChallenge]. If this fails or if
-     * the list of [files] is empty, a new [DummyChallenge] is generated. The workspace is the folder with the
+     * the list of [files] is empty, a transient [DummyChallenge] sentinel is returned (never added to active challenges).
+     * The workspace is the folder with the
      * code and execution rights, and the [listener] reports the events to the console output of Jenkins.
      */
     @JvmStatic
@@ -152,6 +160,7 @@ object ChallengeFactory {
     ): Challenge {
 
         val workList = ArrayList(files)
+        val attempted = mutableMapOf<Class<out Challenge>, MutableList<FileDetails>>()
 
         var challenge: Challenge?
         var count = 0
@@ -163,10 +172,15 @@ object ChallengeFactory {
             }
             count++
 
-            val challengeClass = chooseChallengeType()
+            val challengeClass = chooseChallengeType(if (cla != null) listOf(cla) else workList, attempted)
+                ?: run {
+                    listener.logger.println("[Gamekins] No eligible challenge type for the available files")
+                    return DummyChallenge(parameters, Constants.Error.GENERATION)
+                }
+            val availableFiles = workList.filterNot { attempted[challengeClass]?.contains(it) == true }
             val selectedFile = cla
                 ?: if (challengeClass.superclass == CoverageChallenge::class.java) {
-                    val tempList = ArrayList(workList.filterIsInstance<SourceFileDetails>())
+                    val tempList = ArrayList(availableFiles.filterIsInstance<SourceFileDetails>())
                     tempList.removeIf { details: SourceFileDetails -> details.coverage == 1.0 }
                     tempList.removeIf { details: SourceFileDetails -> !details.filesExists() }
                     if (tempList.isEmpty()) {
@@ -175,17 +189,17 @@ object ChallengeFactory {
                     }
                     selectClass(tempList, initializeRankSelection(tempList))
                 } else if (challengeClass == MutationChallenge::class.java) {
-                    val tempList = workList.filterIsInstance<SourceFileDetails>()
+                    val tempList = availableFiles.filterIsInstance<SourceFileDetails>()
                     if (tempList.isEmpty()) {
                         challenge = null
                         continue
                     }
                     selectClass(tempList, initializeRankSelection(tempList))
                 } else {
-                    selectClass(workList, initializeRankSelection(workList))
+                    selectClass(availableFiles, initializeRankSelection(availableFiles))
                 }
 
-            workList.remove(selectedFile)
+            attempted.getOrPut(challengeClass) { arrayListOf() }.add(selectedFile)
 
             val rejectedChallenges = user.getProperty(GameUserProperty::class.java)
                 .getRejectedChallenges(parameters.projectName)
@@ -200,6 +214,7 @@ object ChallengeFactory {
                     "[Gamekins] Class ${selectedFile.fileName} in package " +
                             "${selectedFile.packageName} was rejected previously"
                 )
+                workList.remove(selectedFile)
                 challenge = null
                 continue
             }
@@ -216,6 +231,7 @@ object ChallengeFactory {
                     "[Gamekins] Class ${selectedFile.fileName} in package " +
                             "${selectedFile.packageName} is currently stored"
                 )
+                workList.remove(selectedFile)
                 challenge = null
                 continue
             }
@@ -381,14 +397,13 @@ object ChallengeFactory {
 
             for (i in property.getCurrentChallenges(parameters.projectName).size until maxChallenges) {
                 if (userFiles.size == 0) {
-                    property.newChallenge(parameters.projectName,
-                        DummyChallenge(parameters, Constants.NOTHING_DEVELOPED))
-                    EventHandler.addEvent(ChallengeGeneratedEvent(parameters.projectName, parameters.branch,
-                        property.getUser(), DummyChallenge(parameters, Constants.Error.GENERATION)))
+                    listener.logger.println("[Gamekins] No changed files; no challenge generated")
                     break
                 }
 
-                generated += generateUniqueChallenge(user, property, parameters, userFiles, listener)
+                val added = generateUniqueChallenge(user, property, parameters, userFiles, listener)
+                if (added == 0) break // Exhausted candidates or failed infrastructure: do not retry every empty slot.
+                generated += added
             }
         }
 
@@ -439,17 +454,16 @@ object ChallengeFactory {
             var count = 0
             do {
                 if (count == 3) {
-                    //TODO: Generate TestChallenge
-                    challenge = DummyChallenge(parameters, Constants.Error.GENERATION)
-                    break
+                    listener.logger.println("[Gamekins] No unique challenge found")
+                    return 0
                 }
                 isChallengeUnique = true
 
                 listener.logger.println("[Gamekins] Started to generate challenge")
                 challenge = generateChallenge(user, parameters, listener, userFiles)
 
+                if (challenge is DummyChallenge) return 0
                 listener.logger.println("[Gamekins] Generated challenge ${challenge.toEscapedString()}")
-                if (challenge is DummyChallenge) break
 
                 for (currentChallenge in property.getCurrentChallenges(parameters.projectName)) {
                     if (currentChallenge.toString() == challenge.toString()) {
@@ -466,7 +480,11 @@ object ChallengeFactory {
             EventHandler.addEvent(ChallengeGeneratedEvent(parameters.projectName, parameters.branch,
                 property.getUser(), challenge))
             generated++
+        } catch (e: InterruptedException) {
+            Thread.currentThread().interrupt()
+            throw e
         } catch (e: Exception) {
+            listener.logger.println("[Gamekins] Challenge generation failed: ${e.message}")
             e.printStackTrace(listener.logger)
         }
 

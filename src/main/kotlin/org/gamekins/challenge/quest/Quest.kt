@@ -62,6 +62,7 @@ class Quest(val name: String, val steps: ArrayList<QuestStep>) {
     }
 
     /**
+     * Legacy metadata only, retained for compatibility. Never a current reward or balance.
      * Returns the score of the [Quest].
      */
     fun getScore(): Int {

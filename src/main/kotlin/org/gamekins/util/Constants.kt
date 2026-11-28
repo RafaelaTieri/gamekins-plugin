@@ -239,6 +239,8 @@ object Constants {
         workspace: FilePath = FilePath(null, "")
     ) : Serializable {
 
+        @Transient internal var pitExecution: PitExecutionContext? = null
+
         var remote: String = workspace.remote
 
         @Transient var workspace: FilePath = workspace

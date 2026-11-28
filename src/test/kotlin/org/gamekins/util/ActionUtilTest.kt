@@ -217,12 +217,12 @@ class ActionUtilTest: FeatureSpec({
         }
 
         mockkStatic(PublisherUtil::class)
-        every { PublisherUtil.retrieveLastChangedClasses(any(), any()) } returns arrayListOf()
+        every { PublisherUtil.retrieveLastChangedSourceAndTestFiles(any()) } returns arrayListOf()
         parameters.workspace = FilePath(null, root)
         parameters.projectName = "test-project"
-        scenario("Successful Action, no last changed source files") {
+        scenario("No last changed files produces no replacement challenge") {
             ActionUtil.generateChallengeAfterRejection(challenge, user, userProperty, job) shouldBe
-                    ": New Challenge generated"
+                    ": No additional Challenge generated"
         }
 
         mockkStatic(ChallengeFactory::class)
@@ -233,7 +233,7 @@ class ActionUtilTest: FeatureSpec({
         every { job1.getProperty(any()) } returns jobProperty1
         every { jobProperty1.getStatistics() } returns statistics
         every { statistics.addGeneratedAfterRejection(any(), any()) } returns Unit
-        every { PublisherUtil.retrieveLastChangedClasses(any(), any()) } returns
+        every { PublisherUtil.retrieveLastChangedSourceAndTestFiles(any()) } returns
                 arrayListOf(mockkClass(SourceFileDetails::class))
         scenario("Successful Action") {
             ActionUtil.generateChallengeAfterRejection(challenge, user, userProperty, job1) shouldBe

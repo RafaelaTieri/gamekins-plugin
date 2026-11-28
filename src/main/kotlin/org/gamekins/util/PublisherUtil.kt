@@ -26,6 +26,7 @@ import org.gamekins.event.EventHandler
 import org.gamekins.event.user.*
 import org.gamekins.file.FileDetails
 import org.gamekins.file.SourceFileDetails
+import org.gamekins.gamapi.GamApiCompletionRecorder
 import org.gamekins.property.GameJobProperty
 import org.gamekins.property.GameMultiBranchProperty
 import org.gamekins.property.GameProperty
@@ -50,39 +51,8 @@ object PublisherUtil {
      */
     private fun checkAchievements(property: GameUserProperty, run: Run<*, *>, files: ArrayList<FileDetails>,
                                   parameters: Parameters, listener: TaskListener): Int {
-
-        var solved = 0
-        for (achievement in property.getUnsolvedAchievements(parameters.projectName)) {
-            if (achievement.isSolved(files, parameters, run, property, listener)) {
-                property.completeAchievement(parameters.projectName, achievement)
-                EventHandler.addEvent(AchievementSolvedEvent(parameters.projectName, parameters.branch,
-                    property.getUser(), achievement))
-                listener.logger.println("[Gamekins] Solved achievement $achievement")
-                solved++
-            }
-        }
-        property.getProgressAchievements(parameters.projectName).forEach { pa ->
-            val before = pa.milestones.indexOfLast { it <= pa.progress } + 1
-            pa.progress(files, parameters, run, property)
-            if (before < (pa.milestones.indexOfLast { it <= pa.progress } + 1)) {
-                EventHandler.addEvent(AchievementProgressedEvent(parameters.projectName, parameters.branch,
-                    property.getUser(), pa))
-                listener.logger.println("[Gamekins] Progressed achievement $pa form $before to ${pa.progress}")
-                solved += (pa.milestones.indexOfLast { it <= pa.progress } + 1) - before
-            }
-        }
-        property.getBadgeAchievements(parameters.projectName).forEach {
-            val before = it.badgeCounts.sum()
-            it.update(files, parameters, run, property)
-            if (before < it.badgeCounts.sum()) {
-                EventHandler.addEvent(BadgeEarnedEvent(parameters.projectName, parameters.branch,
-                    property.getUser(), it))
-                listener.logger.println("[Gamekins] Badge earned in achievement $it")
-                solved += it.badgeCounts.sum() - before
-            }
-        }
-
-        return solved
+        // Local rewards are frozen. Keep the statistics contract: no new grants.
+        return 0
     }
 
     /**
@@ -102,7 +72,7 @@ object PublisherUtil {
             }
             if (quest.isSolved()) {
                 property.completeQuest(parameters.projectName, quest)
-                property.addScore(parameters.projectName, quest.getScore())
+
                 EventHandler.addEvent(
                     QuestSolvedEvent(parameters.projectName, parameters.branch, property.getUser(), quest)
                 )
@@ -114,10 +84,6 @@ object PublisherUtil {
         for (quest in property.getCurrentQuests(parameters.projectName)) {
             if (!quest.isSolvable(parameters, run, listener)) {
                 property.rejectQuest(parameters.projectName, quest, "One or more challenges are not solvable anymore")
-                for (step in quest.steps) {
-                    if (step.challenge.getSolved() > 0)
-                        property.addScore(parameters.projectName, step.challenge.getScore() + 1)
-                }
                 EventHandler.addEvent(
                     QuestUnsolvableEvent(parameters.projectName, parameters.branch, property.getUser(), quest)
                 )
@@ -143,7 +109,7 @@ object PublisherUtil {
             val currentNumber = questTask.currentNumber
             if (questTask.isSolved(parameters, run, listener, property.getUser())) {
                 property.completeQuestTask(parameters.projectName, questTask)
-                property.addScore(parameters.projectName, questTask.getScore())
+
                 EventHandler.addEvent(
                     QuestTaskSolvedEvent(parameters.projectName, parameters.branch, property.getUser(), questTask)
                 )
@@ -186,9 +152,12 @@ object PublisherUtil {
 
         var solved = 0
         for (challenge in property.getCurrentChallenges(parameters.projectName)) {
-            if (challenge.isSolved(parameters, run, listener)) {
-                property.completeChallenge(parameters.projectName, challenge)
-                property.addScore(parameters.projectName, challenge.getScore())
+            val integrated = GamApiCompletionRecorder().checkAndComplete(run, property, parameters, challenge, listener)
+            if (integrated ?: challenge.isSolved(parameters, run, listener)) {
+                if (integrated == null) {
+                    property.completeChallenge(parameters.projectName, challenge)
+
+                }
                 EventHandler.addEvent(ChallengeSolvedEvent(parameters.projectName, parameters.branch,
                     property.getUser(), challenge))
                 listener.logger.println("[Gamekins] Solved challenge ${challenge?.toEscapedString()}.")
@@ -295,8 +264,7 @@ object PublisherUtil {
             }
             val userGenerated = challenges.size**/
 
-            //Check if an achievement is solved
-            listener.logger.println("[Gamekins] Start checking solved status of achievements for user ${user.fullName}")
+            // Preserve operational counters; local achievement evaluation is retired.
             parameters.solved = userSolved
             parameters.generated = userGenerated
             solvedAchievements = checkAchievements(property, run, files, parameters, listener)

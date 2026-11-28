@@ -27,6 +27,11 @@ import io.mockk.every
 import io.mockk.mockkClass
 import io.mockk.mockkStatic
 import io.mockk.unmockkAll
+import io.mockk.mockkObject
+import io.mockk.coEvery
+import io.mockk.coVerify
+import io.mockk.clearMocks
+import org.gamekins.WebSocketServer
 import org.gamekins.achievement.Achievement
 import org.gamekins.achievement.BadgeAchievement
 import org.gamekins.achievement.ProgressAchievement
@@ -52,6 +57,8 @@ class EventHandlerTest : FeatureSpec({
     beforeSpec {
         mockkStatic(EventHandler::class)
         EventHandler.events.clear()
+        mockkObject(WebSocketServer)
+        coEvery { WebSocketServer.sendMessage(any(), any()) } returns Unit
         every { user.fullName } returns "User"
         every { user.absoluteUrl } returns "http://localhost:8080/jenkins/user/user"
         //Numbers other than 0 trigger a bug (?) in MockK in EventHandler.generateMailText()
@@ -75,27 +82,27 @@ class EventHandlerTest : FeatureSpec({
 
     feature("addEvent") {
         EventHandler.addEvent(AchievementSolvedEvent(projectName, branch, user, achievement))
-        scenario("One Event happened")
+        scenario("Retired local achievement events are not queued")
+        {
+            EventHandler.events shouldHaveSize 0
+        }
+
+        EventHandler.addEvent(ChallengeSolvedEvent(projectName, branch, user, challengeSolved))
+        scenario("First operational event is queued")
         {
             EventHandler.events shouldHaveSize 1
         }
 
-        EventHandler.addEvent(ChallengeSolvedEvent(projectName, branch, user, challengeSolved))
-        scenario("Two Events happened")
+        EventHandler.addEvent(ChallengeUnsolvableEvent(projectName, branch, user, challengeUnsolvable))
+        scenario("Second operational event is queued")
         {
             EventHandler.events shouldHaveSize 2
         }
 
-        EventHandler.addEvent(ChallengeUnsolvableEvent(projectName, branch, user, challengeUnsolvable))
-        scenario("Three Events happened")
+        EventHandler.addEvent(ChallengeGeneratedEvent(projectName, branch, user, challengeGenerated))
+        scenario("Third operational event is queued")
         {
             EventHandler.events shouldHaveSize 3
-        }
-
-        EventHandler.addEvent(ChallengeGeneratedEvent(projectName, branch, user, challengeGenerated))
-        scenario("Four Events happened")
-        {
-            EventHandler.events shouldHaveSize 4
         }
 
         EventHandler.addEvent(BuildStartedEvent(projectName, branch, run, arrayListOf()))
@@ -119,9 +126,6 @@ class EventHandlerTest : FeatureSpec({
                 "\n" +
                 "Challenge(s) generated:\n" +
                 "- Challenge3\n" +
-                "\n" +
-                "Achievement(s) solved:\n" +
-                "- Achievement\n" +
                 "\n" +
                 "View the build on http://localhost:8080/jenkins/job/test/0/\n" +
                 "View the leaderboard on http://localhost:8080/jenkins/job/test/leaderboard/\n" +
@@ -149,6 +153,20 @@ class EventHandlerTest : FeatureSpec({
         scenario("List of events happened recently")
         {
             EventHandler.generateMailText(projectName, run, user, list) shouldBe text
+        }
+
+        scenario("All retired reward types are ignored in queue, email and WebSocket") {
+            val before = EventHandler.events.toList()
+            val rewards = arrayListOf<UserEvent>(
+                AchievementSolvedEvent(projectName, branch, user, achievement),
+                AchievementProgressedEvent(projectName, branch, user, progressAchievement),
+                BadgeEarnedEvent(projectName, branch, user, badgeAchievement))
+            clearMocks(WebSocketServer)
+            coEvery { WebSocketServer.sendMessage(any(), any()) } returns Unit
+            rewards.forEach { EventHandler.addEvent(it) }
+            EventHandler.events.toList() shouldBe before
+            EventHandler.generateMailText(projectName, run, user, rewards) shouldBe textEmpty
+            coVerify(exactly = 0) { WebSocketServer.sendMessage(any(), any()) }
         }
     }
 })

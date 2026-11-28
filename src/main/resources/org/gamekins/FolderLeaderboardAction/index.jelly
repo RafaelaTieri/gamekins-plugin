@@ -1,84 +1,18 @@
 <?jelly escape-by-default='true'?>
-
 <j:jelly xmlns:j="jelly:core" xmlns:l="/lib/layout" xmlns:st="jelly:stapler">
-
-    <l:layout title="Leaderboard">
-
-        <link rel="stylesheet" href="${rootURL}/plugin/gamekins/css/prettify.css" type="text/css"/>
-        <script src="${rootURL}/plugin/gamekins/vendor/prettify.js" type="text/javascript"/>
-
+    <l:layout title="Project rankings">
         <l:side-panel>
             <st:include page="sidepanel.jelly" it="${it.job}" optional="true"/>
         </l:side-panel>
         <l:main-panel>
-            <st:adjunct includes="io.jenkins.plugins.popper"/>
-            <st:adjunct includes="io.jenkins.plugins.jquery3"/>
-            <st:adjunct includes="io.jenkins.plugins.bootstrap4"/>
-
-            <h1 class="ml-2 mb-2">
-                Leaderboard
-            </h1>
-            <div class="container-fluid row px-4 justify-content-center">
-                <div class="col-12 table-responsive pr-3">
-                    <table class="mt-3 shadow table-hover table pane sortable bigtable">
-                        <thead class="thead-dark">
-                        <tr>
-                            <th scope="col" class="text-center">#</th>
-                            <th scope="col" class="text-center"/>
-                            <th scope="col" class="text-left">Participant</th>
-                            <th scope="col" class="text-center">Completed Challenges</th>
-                            <th scope="col" class="text-center">Completed Quests</th>
-                            <th scope="col" class="text-center">Completed Achievements</th>
-                            <th initialSortDir="up" class="text-center" scope="col">Score</th>
-                        </tr>
-                        </thead>
-                        <j:forEach indexVar="index" var="userDetail" items="${it.userDetails}">
-                            <tr>
-                                <td class="text-center" style="vertical-align: middle">${index + 1}</td>
-                                <td class="text-center">
-                                    <img id="imageUser${index}" src="${userDetail.image}" height="48" width="48" />
-                                </td>
-                                <td style="vertical-align: middle"><a href="${userDetail.url}/achievements">${userDetail.userName}</a></td>
-                                <td class="text-center" style="vertical-align: middle">${userDetail.completedChallenges}</td>
-                                <td class="text-center" style="vertical-align: middle">${userDetail.completedQuestTasks}</td>
-                                <td class="text-center" style="vertical-align: middle">${userDetail.completedAchievements}</td>
-                                <td class="text-center" style="vertical-align: middle">${userDetail.score}</td>
-                            </tr>
-                        </j:forEach>
-                    </table>
-                </div>
-            </div>
-            <br/>
-            <div class="container-fluid row px-4 justify-content-center">
-                <div class="col-12 table-responsive pl-3">
-                    <table class="mt-3 shadow table-hover table pane sortable bigtable">
-                        <thead class="thead-dark">
-                            <tr>
-                                <th scope="col" class="text-center">#</th>
-                                <th scope="col" class="text-center">Team</th>
-                                <th scope="col" class="text-center">Completed Challenges</th>
-                                <th scope="col" class="text-center">Completed Quests</th>
-                                <th scope="col" class="text-center">Completed Achievements</th>
-                                <th initialSortDir="up" class="text-center" scope="col">Score</th>
-                            </tr>
-                        </thead>
-                        <j:forEach indexVar="index" var="teamDetail" items="${it.teamDetails}">
-                            <tr>
-                                <td class="text-center">${index + 1}</td>
-                                <td class="text-center">${teamDetail.teamName}</td>
-                                <td class="text-center">${teamDetail.completedChallenges}</td>
-                                <td class="text-center" style="vertical-align: middle">${teamDetail.completedQuestTasks}</td>
-                                <td class="text-center">${teamDetail.completedAchievements}</td>
-                                <td class="text-center">${teamDetail.score}</td>
-                            </tr>
-                        </j:forEach>
-                    </table>
-                </div>
-            </div>
-
-            <script src="${rootURL}/plugin/gamekins/scripts/LeaderboardActionOnload.js" type="text/javascript"/>
-
+            <h1>Project rankings</h1>
+            <p>GamAPI provides rankings per project. Team rankings and rankings aggregated across projects are not available. Choose a project to view its ranking and participants.</p>
+            <ul id="project-rankings">
+                <j:forEach var="project" items="${it.projects}">
+                    <li><a href="${rootURL}/${project.url}leaderboard/">${project.fullDisplayName}</a></li>
+                </j:forEach>
+            </ul>
+            <j:if test="${it.projects.size() == 0}"><p>No readable projects with a Gamekins leaderboard are available.</p></j:if>
         </l:main-panel>
-
     </l:layout>
 </j:jelly>

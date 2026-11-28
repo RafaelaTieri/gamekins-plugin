@@ -40,6 +40,7 @@ import io.mockk.every
 import io.mockk.mockkClass
 import io.mockk.mockkStatic
 import io.mockk.unmockkAll
+import io.mockk.verify
 import jenkins.branch.MultiBranchProject
 import org.gamekins.achievement.Achievement
 import org.gamekins.challenge.quest.QuestFactory
@@ -87,6 +88,7 @@ class PublisherUtilTest : FeatureSpec( {
         parameters.projectCoverage = 80.0
         parameters.workspace = path
 
+        every { job.getProperty(org.gamekins.gamapi.GamApiJobProperty::class.java) } returns null
         every { run.parent } returns job
         every { job.parent } returns project
         every { project.properties } returns
@@ -188,7 +190,6 @@ class PublisherUtilTest : FeatureSpec( {
         every { challenge.getScore() } returns 1
         every { challenge.toEscapedString() } returns ""
         every { userProperty.completeChallenge(any(), any()) } returns Unit
-        every { userProperty.addScore(any(), any()) } returns Unit
         every { userProperty.rejectChallenge(any(), any(), any()) } returns Unit
         every { userProperty.getUser() } returns user
         scenario("Solved challenge")
@@ -206,9 +207,13 @@ class PublisherUtilTest : FeatureSpec( {
         }
 
         every { achievement.isSolved(any(), any(), any(), any(), any()) } returns true
-        scenario("Has solved Achievement")
+        scenario("Matching legacy achievement is not evaluated or granted after cutover")
         {
-            PublisherUtil.checkUser(user, run, arrayListOf(classDetails), parameters, Result.SUCCESS) shouldBe hashMapOf("generated" to 0, "solved" to 1, "solvedAchievements" to 1, "generatedQuests" to 0, "solvedQuests" to 0, "generatedQuestTasks" to 0, "solvedQuestTasks" to 0)
+            PublisherUtil.checkUser(user, run, arrayListOf(classDetails), parameters, Result.SUCCESS) shouldBe hashMapOf("generated" to 0, "solved" to 1, "solvedAchievements" to 0, "generatedQuests" to 0, "solvedQuests" to 0, "generatedQuestTasks" to 0, "solvedQuestTasks" to 0)
+            verify(exactly = 0) { achievement.isSolved(any(), any(), any(), any(), any()) }
+            verify(exactly = 0) { userProperty.completeAchievement(any(), any()) }
+            verify(exactly = 0) { userProperty.addScore(any(), any()) }
+
         }
     }
 

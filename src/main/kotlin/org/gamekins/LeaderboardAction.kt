@@ -18,6 +18,13 @@ package org.gamekins
 
 import hudson.model.*
 import org.gamekins.util.ActionUtil
+import org.gamekins.util.PropertyUtil
+import org.gamekins.gamapi.GamApiJobProperty
+import org.gamekins.gamapi.GamApiPointsReader
+import org.gamekins.gamapi.GamApiRankingReader
+import hudson.util.HttpResponses
+import org.kohsuke.stapler.HttpResponse
+import org.kohsuke.stapler.QueryParameter
 import org.kohsuke.stapler.StaplerProxy
 
 /**
@@ -27,6 +34,49 @@ import org.kohsuke.stapler.StaplerProxy
  * @since 0.1
  */
 class LeaderboardAction(val job: AbstractItem) : ProminentProjectAction, StaplerProxy {
+
+    data class Participant(val name: String, val url: String, val team: String)
+
+    /** Operational directory only: no local score, achievement count or inferred ranking. */
+    fun getParticipants(): List<Participant> {
+        job.checkPermission(Item.READ)
+        return User.getAll().filter { PropertyUtil.realUser(it) }.mapNotNull { user ->
+            val property = user.getProperty(GameUserProperty::class.java)
+            if (property?.isParticipating(job.fullName) == true) {
+                Participant(user.fullName, user.url, property.getTeamName(job.fullName))
+            } else null
+        }.sortedBy { it.name.lowercase() }
+    }
+
+    fun getGamApiEnabled(): Boolean {
+        job.checkPermission(Item.READ)
+        return (job as? Job<*, *>)?.getProperty(GamApiJobProperty::class.java)?.enabled == true
+    }
+
+    /** AJAX read on the existing leaderboard. Never expose mailbox addresses to the browser. */
+    fun doGamApiPoints(@QueryParameter userId: String?): HttpResponse {
+        job.checkPermission(Item.READ)
+        val configuredJob = job as? Job<*, *>
+        val result = if (configuredJob == null || !getGamApiEnabled()) {
+            GamApiPointsReader.Result(GamApiPointsReader.State.DISABLED)
+        } else {
+            val user = userId?.takeIf { it.isNotBlank() }?.let { User.getById(it, false) }
+            if (user?.getProperty(GameUserProperty::class.java)?.isParticipating(job.fullName) != true) {
+                GamApiPointsReader.Result(GamApiPointsReader.State.NOT_PARTICIPANT)
+            } else GamApiPointsReader.shared.read(configuredJob, user)
+        }
+        return HttpResponses.okJSON(mapOf("state" to result.state.name, "text" to result.text))
+    }
+
+    fun doGamApiRanking(): HttpResponse {
+        job.checkPermission(Item.READ)
+        val result = (job as? Job<*, *>)?.let { GamApiRankingReader.shared.read(it) }
+            ?: GamApiRankingReader.Result(GamApiRankingReader.State.DISABLED)
+        return HttpResponses.okJSON(mapOf(
+            "state" to result.state.name, "text" to result.text,
+            "entries" to result.entries.map { mapOf("position" to it.position, "name" to it.name, "points" to it.points) }
+        ))
+    }
 
     override fun getDisplayName(): String {
         return "Leaderboard"
@@ -44,7 +94,9 @@ class LeaderboardAction(val job: AbstractItem) : ProminentProjectAction, Stapler
     /**
      * Returns the details of all teams of the current project.
      */
+    @Deprecated("Local team ranking retired; GamAPI has no team ranking contract")
     fun getTeamDetails(): List<ActionUtil.TeamDetails> {
+        job.checkPermission(Item.READ)
         return ActionUtil.getTeamDetails(job)
     }
 
@@ -55,11 +107,13 @@ class LeaderboardAction(val job: AbstractItem) : ProminentProjectAction, Stapler
     /**
      * Returns the details of all users participating in the current project.
      */
+    @Deprecated("Local ranking retired; use GamAPI or the operational participant directory")
     fun getUserDetails(): List<ActionUtil.UserDetails> {
+        job.checkPermission(Item.READ)
         return ActionUtil.getUserDetails(job)
     }
 
     fun getHasTeams(): Boolean {
-        return getTeamDetails().isNotEmpty()
+        return getParticipants().any { it.team.isNotBlank() }
     }
 }

@@ -33,7 +33,7 @@ class CustomAPI : RootAction {
         jsonConfig.isAllowNonStringKeys = true
         jsonConfig.cycleDetectionStrategy = CycleDetectionStrategy.NOPROP
         jsonConfig.excludes = arrayOf("File")
-        jsonConfig.jsonPropertyFilter = PropertyFilter { _, name, _ -> name == "changedByUsers" }
+        jsonConfig.jsonPropertyFilter = PropertyFilter { _, name, _ -> name == "changedByUsers" || name == "score" }
     }
 
     override fun getIconFileName(): String? {
@@ -54,19 +54,7 @@ class CustomAPI : RootAction {
     @GET
     @WebMethod(name = ["getCompletedAchievements"])
     fun getCompletedAchievements(@QueryParameter("job") job: String): JsonHttpResponse {
-
-        val user: User = User.current()
-            ?: throw FormValidation.error(Constants.Error.NO_USER_SIGNED_IN)
-        val property = user.getProperty(GameUserProperty::class.java)
-            ?: throw FormValidation.error(Constants.Error.RETRIEVING_PROPERTY)
-        val myJsonObjects = property.getCompletedAchievements(job)
-
-        val response = JSONArray()
-        myJsonObjects.forEach { response.add(it) }
-        val responseJson = JSONObject()
-        responseJson["completedAchievements"] = myJsonObjects
-
-        return JsonHttpResponse(responseJson, 200)
+        return retiredLocalRewards(job)
     }
 
     /**
@@ -138,10 +126,8 @@ class CustomAPI : RootAction {
             ?: throw FormValidation.error(Constants.Error.RETRIEVING_PROPERTY)
 
         val myJsonObjects = property.getCurrentQuestTasks(job)
-        val response = JSONArray()
-        myJsonObjects.forEach { response.add(it) }
         val responseJson = JSONObject()
-        responseJson["currentQuestTasks"] = myJsonObjects
+        responseJson.accumulate("currentQuestTasks", myJsonObjects, jsonConfig)
         return JsonHttpResponse(responseJson, 200)
     }
 
@@ -247,18 +233,7 @@ class CustomAPI : RootAction {
     @GET
     @WebMethod(name = ["getScore"])
     fun getScore(@QueryParameter("job") job: String): JsonHttpResponse {
-
-        val user: User = User.current()
-            ?: throw FormValidation.error(Constants.Error.NO_USER_SIGNED_IN)
-        val property = user.getProperty(GameUserProperty::class.java)
-            ?: throw FormValidation.error(Constants.Error.RETRIEVING_PROPERTY)
-
-        val myJsonObjects = arrayListOf(property.getScore(job))
-        val response = JSONArray()
-        myJsonObjects.forEach { response.add(it) }
-        val responseJson = JSONObject()
-        responseJson["score"] = myJsonObjects
-        return JsonHttpResponse(responseJson, 200)
+        return retiredLocalRewards(job)
     }
 
     /**
@@ -287,18 +262,7 @@ class CustomAPI : RootAction {
     @GET
     @WebMethod(name = ["getUnsolvedAchievements"])
     fun getUnsolvedAchievements(@QueryParameter("job") job: String): JsonHttpResponse {
-
-        val user: User = User.current()
-            ?: throw FormValidation.error(Constants.Error.NO_USER_SIGNED_IN)
-        val property = user.getProperty(GameUserProperty::class.java)
-            ?: throw FormValidation.error(Constants.Error.RETRIEVING_PROPERTY)
-
-        val myJsonObjects = property.getUnsolvedAchievements(job)
-        val response = JSONArray()
-        myJsonObjects.forEach { response.add(it) }
-        val responseJson = JSONObject()
-        responseJson["unsolvedAchievements"] = myJsonObjects
-        return JsonHttpResponse(responseJson, 200)
+        return retiredLocalRewards(job)
     }
 
     /**
@@ -307,18 +271,7 @@ class CustomAPI : RootAction {
     @GET
     @WebMethod(name = ["getBadgeAchievements"])
     fun getBadgeAchievements(@QueryParameter("job") job: String): JsonHttpResponse {
-
-        val user: User = User.current()
-            ?: throw FormValidation.error(Constants.Error.NO_USER_SIGNED_IN)
-        val property = user.getProperty(GameUserProperty::class.java)
-            ?: throw FormValidation.error(Constants.Error.RETRIEVING_PROPERTY)
-
-        val myJsonObjects = property.getBadgeAchievements(job)
-        val response = JSONArray()
-        myJsonObjects.forEach { response.add(it) }
-        val responseJson = JSONObject()
-        responseJson["badgeAchievements"] = myJsonObjects
-        return JsonHttpResponse(responseJson, 200)
+        return retiredLocalRewards(job)
     }
 
     /**
@@ -327,18 +280,7 @@ class CustomAPI : RootAction {
     @GET
     @WebMethod(name = ["getProgressAchievements"])
     fun getProgressAchievements(@QueryParameter("job") job: String): JsonHttpResponse {
-
-        val user: User = User.current()
-            ?: throw FormValidation.error(Constants.Error.NO_USER_SIGNED_IN)
-        val property = user.getProperty(GameUserProperty::class.java)
-            ?: throw FormValidation.error(Constants.Error.RETRIEVING_PROPERTY)
-
-        val myJsonObjects = property.getProgressAchievements(job)
-        val response = JSONArray()
-        myJsonObjects.forEach { response.add(it) }
-        val responseJson = JSONObject()
-        responseJson["progressAchievements"] = myJsonObjects
-        return JsonHttpResponse(responseJson, 200)
+        return retiredLocalRewards(job)
     }
 
     /**
@@ -368,15 +310,7 @@ class CustomAPI : RootAction {
     @GET
     @WebMethod(name = ["getUsers"])
     fun getUsers(@QueryParameter("job") job: String): JsonHttpResponse {
-
-        val realJob: AbstractItem = Jenkins.get().getItemByFullName(job) as AbstractItem
-        val myJsonObjects = ActionUtil.getUserDetails(realJob)
-
-        val response = JSONArray()
-        myJsonObjects.forEach { response.add(it) }
-        val responseJson = JSONObject()
-        responseJson["users"] = myJsonObjects
-        return JsonHttpResponse(responseJson, 200)
+        return retiredLocalRewards(job)
     }
 
     /**
@@ -385,15 +319,7 @@ class CustomAPI : RootAction {
     @GET
     @WebMethod(name = ["getTeams"])
     fun getTeams(@QueryParameter("job") job: String): JsonHttpResponse {
-
-        val realJob: AbstractItem = Jenkins.get().getItemByFullName(job) as AbstractItem
-        val myJsonObjects = ActionUtil.getTeamDetails(realJob)
-
-        val response = JSONArray()
-        myJsonObjects.forEach { response.add(it) }
-        val responseJson = JSONObject()
-        responseJson["teams"] = myJsonObjects
-        return JsonHttpResponse(responseJson, 200)
+        return retiredLocalRewards(job)
     }
 
     /**
@@ -450,7 +376,7 @@ class CustomAPI : RootAction {
     @WebMethod(name = ["getUserDetailsForSending"])
     fun getUserDetailsForSending(@QueryParameter("job") job: String, @QueryParameter("username") username: String): JsonHttpResponse {
         val realJob: AbstractItem = Jenkins.get().getItemByFullName(job) as AbstractItem
-        val details = CopyOnWriteArrayList(ActionUtil.getUserDetails(realJob))
+        val details = CopyOnWriteArrayList(ActionUtil.getParticipants(realJob))
 
         details.removeIf { ud -> User.getAll().first { it.id == username }.fullName == ud.userName }
 
@@ -476,6 +402,17 @@ class CustomAPI : RootAction {
         response["message"] = ActionUtil.doSendChallenge(
             realJob, body.challengeName, body.sendTo, User.getAll().first { it.id == body.username })
         return JsonHttpResponse(response, 200)
+    }
+
+    /** Explicit deprecation: never substitute historical totals or invented zero balances. */
+    private fun retiredLocalRewards(job: String): JsonHttpResponse {
+        val item = Jenkins.get().getItemByFullName(job) as? AbstractItem
+            ?: throw FormValidation.error("Unknown job")
+        item.checkPermission(hudson.model.Item.READ)
+        return JsonHttpResponse(JSONObject.fromObject(mapOf(
+            "error" to "LOCAL_REWARDS_RETIRED", "rewardAuthority" to "GamAPI",
+            "message" to "Use the project's GamAPI leaderboard and participant badges; local rewards are frozen"
+        )), 410)
     }
 
     class StoreChallenge: Serializable {

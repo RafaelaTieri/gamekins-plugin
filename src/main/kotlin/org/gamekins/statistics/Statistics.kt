@@ -339,7 +339,7 @@ class Statistics(job: AbstractItem) {
          * Returns an XML representation of the [RunEntry].
          */
         fun printToXML(indentation: String): String {
-            return (indentation + "<Run number=\"" + runNumber + "\" branch=\"" + branch +
+            return (indentation + "<Run localRewardCounters=\"historical\" number=\"" + runNumber + "\" branch=\"" + branch +
                     "\" result=\"" + (result?.toString() ?: "NULL") + "\" startTime=\"" +
                     startTime + "\" generatedChallenges=\"" + generatedChallenges +
                     "\" solvedChallenges=\"" + solvedChallenges + "\" sentChallenges=\"" + sentChallenges +

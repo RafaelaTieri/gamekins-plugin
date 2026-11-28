@@ -121,15 +121,15 @@ class TaskAction(val job: AbstractItem) : ProminentProjectAction, Describable<Ta
     /**
      * Returns the details of all users participating in the current project.
      */
-    fun getUserDetails(): List<ActionUtil.UserDetails> {
-        return ActionUtil.getUserDetails(job)
+    fun getUserDetails(): List<ActionUtil.Participant> {
+        return ActionUtil.getParticipants(job)
     }
 
     /**
      * Returns the details of all users participating in the current project that are eligible for getting sent
      * Challenges from you.
      */
-    fun getUserDetailsForSending(): List<ActionUtil.UserDetails> {
+    fun getUserDetailsForSending(): List<ActionUtil.Participant> {
         val details = CopyOnWriteArrayList(getUserDetails())
 
         details.removeIf { ud -> User.current()?.fullName.equals(ud.userName) }

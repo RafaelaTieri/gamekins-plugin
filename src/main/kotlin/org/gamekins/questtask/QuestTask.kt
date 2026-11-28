@@ -52,6 +52,7 @@ abstract class QuestTask(val numberGoal: Int) {
     }
 
     /**
+     * Legacy metadata only, retained for compatibility. Never a current reward or balance.
      * Returns the score of the [QuestTask].
      */
     abstract fun getScore(): Int

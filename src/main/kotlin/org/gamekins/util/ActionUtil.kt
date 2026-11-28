@@ -337,12 +337,10 @@ object ActionUtil {
         }
         else if (parameters.workspace.exists()) {
             val classes = PublisherUtil.retrieveLastChangedSourceAndTestFiles(parameters)
-            generatedText = ": New Challenge generated"
-
             if (classes.isNotEmpty()) {
-                generateAndUpdate(user, property, job, parameters, ArrayList(classes))
-            } else {
-                property.newChallenge(parameters.projectName, DummyChallenge(parameters, Constants.Error.GENERATION))
+                if (generateAndUpdate(user, property, job, parameters, ArrayList(classes)) > 0) {
+                    generatedText = ": New Challenge generated"
+                }
             }
         } else {
             generatedText += " (Workspace deleted or on remote machine)"
@@ -355,7 +353,7 @@ object ActionUtil {
      * Generates a new [Challenge] and updates the Statistics
      */
     private fun generateAndUpdate(user: User, property: GameUserProperty, job: AbstractItem,
-                                  parameters: Parameters, files: ArrayList<FileDetails>) {
+                                  parameters: Parameters, files: ArrayList<FileDetails>): Int {
         val generated = ChallengeFactory.generateNewChallenges(
             user, property, parameters, files, maxChallenges = parameters.currentChallengesCount
         )
@@ -363,84 +361,38 @@ object ActionUtil {
             parameters.branch else "master"
         PropertyUtil.retrieveGameProperty(job)?.getStatistics()
                 ?.addGeneratedAfterRejection(branch, generated)
+        return generated
     }
 
     /**
      * Returns the details of all teams of the current project.
      */
+    @Deprecated("Local team ranking retired; GamAPI has no team ranking contract")
     fun getTeamDetails(job: AbstractItem): List<TeamDetails> {
-        val details = ArrayList<TeamDetails>()
-        for (user in User.getAll()) {
-            if (!PropertyUtil.realUser(user)) continue
-            val property = user.getProperty(GameUserProperty::class.java)
-            if (property != null && property.isParticipating(job.fullName)) {
-                var index = -1
-                details.indices.forEach { i ->
-                    if (details[i].teamName == property.getTeamName(job.fullName)) {
-                        index = i
-                    }
-                }
-
-                if (index != -1) {
-                    details[index].addCompletedAchievements(property.getTotalCompletedAchievementCount(job.fullName))
-                    details[index].addCompletedChallenges(property.getCompletedChallenges(job.fullName).size)
-                    details[index].addCompletedQuests(property.getCompletedQuests(job.fullName).size)
-                    details[index].addCompletedQuestTasks(property.getCompletedQuestTasks(job.fullName).size)
-                    details[index].addUnfinishedQuests(property.getUnfinishedQuests(job.fullName).size)
-                    details[index].addScore(property.getScore(job.fullName))
-                } else {
-                    details.add(
-                        TeamDetails(
-                            property.getTeamName(job.fullName),
-                            property.getScore(job.fullName),
-                            property.getCompletedChallenges(job.fullName).size,
-                            property.getCompletedQuests(job.fullName).size,
-                            property.getCompletedQuestTasks(job.fullName).size,
-                            property.getUnfinishedQuests(job.fullName).size,
-                            property.getTotalCompletedAchievementCount(job.fullName)
-                        )
-                    )
-                }
-            }
-        }
-
-        return details
-            .sortedWith(
-                compareBy({it.score}, {it.completedChallenges}, {it.completedQuests}, {it.completedAchievements}))
-            .reversed()
+        throw UnsupportedOperationException("Local ranking is retired; use GamAPI project rankings")
     }
 
     /**
      * Returns the details of all users participating in the current project.
      */
+    @Deprecated("Local ranking retired; use GamAPI or the operational participant directory")
     fun getUserDetails(job: AbstractItem): List<UserDetails> {
-        val details = ArrayList<UserDetails>()
-        for (user in User.getAll()) {
-            if (!PropertyUtil.realUser(user)) continue
-            val property = user.getProperty(GameUserProperty::class.java)
-            if (property != null && property.isParticipating(job.fullName)) {
-                details.add(
-                    UserDetails(
-                        user.fullName,
-                        property.getTeamName(job.fullName),
-                        property.getScore(job.fullName),
-                        property.getCompletedChallenges(job.fullName).size,
-                        property.getCompletedQuests(job.fullName).size,
-                        property.getCompletedQuestTasks(job.fullName).size,
-                        property.getUnfinishedQuests(job.fullName).size,
-                        property.getTotalCompletedAchievementCount(job.fullName),
-                        user.absoluteUrl,
-                        property.getCurrentAvatar()
-                    )
-                )
-            }
-        }
-
-        return details
-            .sortedWith(
-                compareBy({it.score}, {it.completedChallenges}, {it.completedQuestTasks}, {it.completedAchievements}))
-            .reversed()
+        throw UnsupportedOperationException("Local ranking is retired; use getParticipants for challenge transfers")
     }
+
+    /** Operational recipients only; no reward projection or ranking. */
+    fun getParticipants(job: AbstractItem): List<Participant> {
+        job.checkPermission(hudson.model.Item.READ)
+        return User.getAll().filter { PropertyUtil.realUser(it) }.mapNotNull { user ->
+            val property = user.getProperty(GameUserProperty::class.java)
+            if (property == null || !property.isParticipating(job.fullName)) null
+            else Participant(user.fullName, property.getTeamName(job.fullName), user.absoluteUrl,
+                property.getCurrentAvatar(), user.id)
+        }.sortedBy { it.userName }
+    }
+
+    data class Participant(val userName: String, val teamName: String, val url: String,
+                           val image: String, val userId: String)
 
     /**
      * Container for the details of a user displayed on the Leaderboard.
@@ -449,11 +401,12 @@ object ActionUtil {
      * @since 0.1
      */
     @ExportedBean(defaultVisibility = 999)
-    class UserDetails(@get:Exported val userName: String, @get:Exported val teamName: String,
+    class UserDetails @JvmOverloads constructor(@get:Exported val userName: String, @get:Exported val teamName: String,
                       @get:Exported val score: Int, @get:Exported val completedChallenges: Int,
                       @get:Exported val completedQuests: Int, @get:Exported val completedQuestTasks: Int,
                       @get:Exported val unfinishedQuests: Int, @get:Exported val completedAchievements: Int,
-                      @get:Exported val url: String, @get:Exported val image: String)
+                      @get:Exported val url: String, @get:Exported val image: String,
+                      val userId: String = "")
 
     /**
      * Container for the details of a team displayed on the Leaderboard.

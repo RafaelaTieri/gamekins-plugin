@@ -39,6 +39,7 @@ object EventHandler {
      */
     @JvmStatic
     fun addEvent(event: Event) {
+        if (event is AchievementSolvedEvent || event is AchievementProgressedEvent || event is BadgeEarnedEvent) return
         events.add(event)
         Thread(event).start()
     }
@@ -97,40 +98,6 @@ object EventHandler {
         text += generateChallengesText(list)
 
         text += generateQuestTasksText(list)
-
-        if (list.any { it is AchievementSolvedEvent }) {
-            text += "Achievement(s) solved:\n"
-            for (event in list.filterIsInstance<AchievementSolvedEvent>()) {
-                text += "- ${event.achievement}\n"
-                runBlocking {
-                    WebSocketServer.sendMessage("Achievement solved: ${event.achievement.title}", event.sendToUsers)
-                }
-            }
-            text += "\n"
-        }
-
-        if (list.any {it is BadgeEarnedEvent}) {
-            text += "New Badge(s) earned in:\n"
-            for (event in list.filterIsInstance<BadgeEarnedEvent>()) {
-                text += "- ${event.achievement}\n"
-                runBlocking {
-                    WebSocketServer.sendMessage("Badge earned: ${event.achievement.title}", event.sendToUsers)
-                }
-            }
-            text += "\n"
-        }
-
-        if (list.any {it is AchievementProgressedEvent}) {
-            text += "Progress made in Achievements:\n"
-            for (event in list.filterIsInstance<AchievementProgressedEvent>()) {
-                text += "- ${event.achievement}\n"
-                runBlocking {
-                    WebSocketServer.sendMessage(
-                        "Progress in achievement: ${event.achievement.title}", event.sendToUsers)
-                }
-            }
-            text += "\n"
-        }
 
         text += "View the build on ${build.parent.absoluteUrl}${build.number}/\n"
         text += MailUtil.generateViewLeaderboardText(build.parent)

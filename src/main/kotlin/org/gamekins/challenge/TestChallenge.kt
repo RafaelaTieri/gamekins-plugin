@@ -43,7 +43,11 @@ class TestChallenge(data: Challenge.ChallengeGenerationData) : Challenge {
     override fun equals(other: Any?): Boolean {
         if (other == null) return false
         if (other !is TestChallenge) return false
-        return true
+        // Rejection/storage apply to this participant's task in this project and branch.
+        // A new commit or baseline is not permission to bypass the same-context rejection.
+        return user.id == other.user.id
+                && parameters.projectName == other.parameters.projectName
+                && parameters.branch == other.parameters.branch
     }
 
     override fun getParameters(): Parameters {
@@ -67,14 +71,9 @@ class TestChallenge(data: Challenge.ChallengeGenerationData) : Challenge {
     }
 
     override fun hashCode(): Int {
-        var result = currentCommit.hashCode()
-        result = 31 * result + testCount
-        result = 31 * result + user.hashCode()
+        var result = user.id.hashCode()
+        result = 31 * result + parameters.projectName.hashCode()
         result = 31 * result + parameters.branch.hashCode()
-        result = 31 * result + parameters.hashCode()
-        result = 31 * result + created.hashCode()
-        result = 31 * result + solved.hashCode()
-        result = 31 * result + testCountSolved
         return result
     }
 

@@ -30,6 +30,15 @@ import org.kohsuke.stapler.StaplerProxy
  */
 class FolderLeaderboardAction(val job: AbstractItem) : ProminentProjectAction, StaplerProxy {
 
+    /** Navigate to readable project rankings; GamAPI has no cross-project or team ranking. */
+    fun getProjects(): List<AbstractItem> {
+        job.checkPermission(Item.READ)
+        return Jenkins.get().getAllItems(Job::class.java).filter {
+            it.fullName.startsWith(job.fullName + "/") && it.hasPermission(Item.READ) &&
+                it.getAction(LeaderboardAction::class.java) != null
+        }.sortedBy { it.fullName }
+    }
+
     override fun getDisplayName(): String {
         return "Leaderboard"
     }
@@ -50,73 +59,15 @@ class FolderLeaderboardAction(val job: AbstractItem) : ProminentProjectAction, S
     /**
      * Returns the details of all users participating in all subprojects.
      */
+    @Deprecated("Local ranking retired; use GamAPI or the operational participant directory")
     fun getUserDetails(): List<ActionUtil.UserDetails> {
-        val details = ArrayList<ActionUtil.UserDetails>()
-        for (user in User.getAll()) {
-            if (!PropertyUtil.realUser(user)) continue
-            val property = user.getProperty(GameUserProperty::class.java)
-            val projects = property.isParticipatingInSubProjects(job.fullName)
-            if (projects.isNotEmpty()) {
-                var score = 0
-                var challenges = 0
-                var quests = 0
-                var questTasks = 0
-                var unfinishedQuests = 0
-                var achievements = 0
-
-                projects.forEach { project ->
-                    score += property.getScore(project)
-                    challenges += property.getCompletedChallenges(project).size
-                    quests += property.getCompletedQuests(project).size
-                    questTasks += property.getCompletedQuestTasks(project).size
-                    unfinishedQuests += property.getUnfinishedQuests(project).size
-                    achievements += property.getTotalCompletedAchievementCount(project)
-                }
-
-                details.add(
-                    ActionUtil.UserDetails(
-                        user.fullName,
-                        property.getTeamName(job.fullName),
-                        score,
-                        challenges,
-                        quests,
-                        questTasks,
-                        unfinishedQuests,
-                        achievements,
-                        user.absoluteUrl,
-                        property.getCurrentAvatar()
-                    )
-                )
-            }
-        }
-
-        return details
-            .sortedWith(compareBy({it.score}, {it.completedChallenges}, {it.completedQuestTasks},
-                {it.completedAchievements}))
-            .reversed()
+        job.checkPermission(Item.READ)
+        throw UnsupportedOperationException("Local ranking is retired; use project GamAPI rankings")
     }
 
+    @Deprecated("Local team ranking retired; GamAPI has no team ranking contract")
     fun getTeamDetails(): List<ActionUtil.TeamDetails> {
-        val details = arrayListOf<ActionUtil.TeamDetails>()
-        for (user in User.getAll()) {
-            if (!PropertyUtil.realUser(user)) continue
-            val property = user.getProperty(GameUserProperty::class.java)
-            val projects = property.isParticipatingInSubProjects(job.fullName)
-            if (projects.isNotEmpty()) {
-
-                projects.forEach { project ->
-                    val job: AbstractItem = Jenkins.get().getItemByFullName(project) as AbstractItem
-                    details.addAll(ActionUtil.getTeamDetails(job))
-                }
-            }
-        }
-
-        details.removeIf { it.teamName == "---" }
-
-        return details
-            .distinctBy { it.teamName }
-            .sortedWith(compareBy({it.score}, {it.completedChallenges}, {it.completedQuestTasks},
-                {it.completedAchievements}))
-            .reversed()
+        job.checkPermission(Item.READ)
+        throw UnsupportedOperationException("Local ranking is retired; use project GamAPI rankings")
     }
 }

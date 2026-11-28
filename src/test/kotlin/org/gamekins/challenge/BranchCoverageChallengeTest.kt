@@ -104,10 +104,10 @@ class BranchCoverageChallengeTest : FeatureSpec({
         every { document.select("span.pc") } returns Elements()
         every { document.select("span.nc") } returns Elements()
         every { document.select("span.fc") } returns elements
-        scenario("Line covered")
+        scenario("A fully covered line without branch counters is not proof of completion")
         {
-            challenge.isSolved(parameters, run, listener) shouldBe true     //needs to be called to update
-            challenge.getMaxCoveredBranchesIfFullyCovered() shouldBe 1
+            challenge.isSolved(parameters, run, listener) shouldBe false
+            challenge.getMaxCoveredBranchesIfFullyCovered() shouldBe 0
         }
 
         challenge = BranchCoverageChallenge(data)
@@ -179,7 +179,9 @@ class BranchCoverageChallengeTest : FeatureSpec({
         every { solvableData.selectedFile } returns solvableDetails
         every { solvableData.parameters } returns parameters
         every { solvableData.line } returns data.line
-        val solvableChallenge = LineCoverageChallenge(solvableData)
+        every { element.attr("class") } returns "pc bpc"
+        every { element.attr("title") } returns "1 of 2 branches missed."
+        val solvableChallenge = BranchCoverageChallenge(solvableData)
 
         val newParameters = Parameters(branch = "stale")
         scenario("Different Branch")
@@ -197,7 +199,7 @@ class BranchCoverageChallengeTest : FeatureSpec({
             solvableChallenge.isSolvable(parameters, run, listener) shouldBe false
         }
 
-        every { GumTree.findMapping(any(), any(), any(), any(), any()) } returns 1
+        every { GumTree.findMapping(any(), any(), any(), any(), any()) } returns 5
         scenario("JacocoSourceFile does not exist yet (No coverage)")
         {
             solvableChallenge.isSolvable(parameters, run, listener) shouldBe true
@@ -219,8 +221,8 @@ class BranchCoverageChallengeTest : FeatureSpec({
             solvableChallenge.isSolvable(parameters, run, listener) shouldBe false
         }
 
-        every { document.select("span.nc") } returns elements
-        scenario("An uncovered line exists")
+        every { document.select("span.pc") } returns elements
+        scenario("The mapped branch target still exists")
         {
             solvableChallenge.isSolvable(parameters, run, listener) shouldBe true
         }
@@ -244,9 +246,9 @@ class BranchCoverageChallengeTest : FeatureSpec({
             challenge.isSolved(parameters, run, listener) shouldBe false
         }
         every { document.select("span.fc") } returns elements
-        scenario("Fully covered lines exists")
+        scenario("Instruction coverage without branch counters cannot complete a challenge")
         {
-            challenge.isSolved(parameters, run, listener) shouldBe true
+            challenge.isSolved(parameters, run, listener) shouldBe false
         }
         every { element.attr("class") } returns "nc"
         every { document.select("span.fc") } returns Elements()
@@ -279,6 +281,9 @@ class BranchCoverageChallengeTest : FeatureSpec({
         every { element.attr("title") } returns "1 of 3 branches missed."
         scenario("1 of 3 branches missed")
         {
+            every { element.attr("class") } returns "pc bpc"
+            every { GumTree.findMapping(any(), any(), any(), any(), any()) } returns 6
+            every { JacocoUtil.calculateCurrentFilePath(any(), any(), any()) } returns pathMock
             challenge.isSolved(parameters, run, listener) shouldBe true
         }
     }

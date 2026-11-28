@@ -1,0 +1,32 @@
+<!-- Synthetic pre-migration field layout. Owner and project belong to the parent user maps. -->
+<list>
+  <org.gamekins.questtask.SolveAchievementQuestTask>
+    <numberGoal>1</numberGoal>
+    <created>1700000000000</created>
+    <currentNumber>0</currentNumber>
+    <solved>0</solved>
+    <achievements/>
+    <startNumberOfAchievements>2</startNumberOfAchievements>
+  </org.gamekins.questtask.SolveAchievementQuestTask>
+  <org.gamekins.questtask.SolveAchievementQuestTask>
+    <numberGoal>1</numberGoal>
+    <created>1699999999000</created>
+    <currentNumber>0</currentNumber>
+    <solved>1700000000200</solved>
+    <achievements>
+      <org.gamekins.achievement.Achievement>
+        <badgePath>fixture-badge</badgePath>
+        <unsolvedBadgePath>fixture-unsolved</unsolvedBadgePath>
+        <fullyQualifiedFunctionName>org.gamekins.util.AchievementUtil::solveXChallenges</fullyQualifiedFunctionName>
+        <description>Synthetic recorded achievement</description>
+        <title>Legacy recorded achievement</title>
+        <secret>false</secret>
+        <additionalParameters>
+          <entry><string>solveNumber</string><string>1</string></entry>
+        </additionalParameters>
+        <solvedTime>1700000000100</solvedTime>
+      </org.gamekins.achievement.Achievement>
+    </achievements>
+    <startNumberOfAchievements>2</startNumberOfAchievements>
+  </org.gamekins.questtask.SolveAchievementQuestTask>
+</list>

@@ -67,7 +67,7 @@ object QuestTaskFactory {
             questTaskTypes[ReceiveChallengeQuestTask::class.java] = 2
             questTaskTypes[SendChallengeQuestTask::class.java] = 2
         }
-        questTaskTypes[SolveAchievementQuestTask::class.java] = 1
+        // Legacy achievement tasks remain loadable, but must not introduce new local-reward dependencies.
         questTaskTypes[SolveChallengesQuestTask::class.java] = 7
         questTaskTypes[SolveChallengesWithoutRejectionQuestTask::class.java] = 2
         questTaskTypes.forEach { (clazz, weight) ->
@@ -130,7 +130,6 @@ object QuestTaskFactory {
                     parameters.workspace.remote + parameters.jacocoCSVPath.substring(2)))
                 ReceiveChallengeQuestTask::class.java -> ReceiveChallengeQuestTask()
                 SendChallengeQuestTask::class.java -> SendChallengeQuestTask()
-                SolveAchievementQuestTask::class.java -> SolveAchievementQuestTask(user, parameters.projectName)
                 SolveChallengesQuestTask::class.java -> SolveChallengesQuestTask(number, chooseChallengeType())
                 SolveChallengesWithoutRejectionQuestTask::class.java ->
                     SolveChallengesWithoutRejectionQuestTask(number)
