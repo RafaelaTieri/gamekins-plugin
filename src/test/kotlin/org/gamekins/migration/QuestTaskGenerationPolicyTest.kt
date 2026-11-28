@@ -13,7 +13,7 @@ import org.gamekins.event.EventHandler
 import org.gamekins.event.user.QuestTaskGeneratedEvent
 import org.gamekins.event.user.QuestTaskProgressEvent
 import org.gamekins.event.user.QuestTaskSolvedEvent
-import org.gamekins.gamapi.GamApiBadgesReader
+import org.gamekins.gamirecord.GamiRecordBadgesReader
 import org.gamekins.questtask.*
 import org.gamekins.util.Constants.Parameters
 import org.gamekins.util.PropertyUtil
@@ -119,7 +119,7 @@ class QuestTaskGenerationPolicyTest : FeatureSpec({
             events.filterIsInstance<QuestTaskGeneratedEvent>().size shouldBe 1
             storedScore(f) shouldBe 0
             f.property.historicalLocalScore("project") shouldBe 0
-            f.property.getGamApiCompletionSources() shouldBe emptyList()
+            f.property.getGamiRecordCompletionSources() shouldBe emptyList()
         }
         scenario("An active legacy task occupies its original slot and is not replaced to free capacity") {
             val f = fixture()
@@ -151,7 +151,7 @@ class QuestTaskGenerationPolicyTest : FeatureSpec({
             val f = fixture()
             selectIndependentTask(f)
             every { f.property.getCompletedAchievements(any()) } throws AssertionError("No local achievement dependency")
-            val reader = GamApiBadgesReader.shared
+            val reader = GamiRecordBadgesReader.shared
             mockkObject(reader)
             every { reader.read(any(), any()) } throws AssertionError("No synchronous badge request")
             try {

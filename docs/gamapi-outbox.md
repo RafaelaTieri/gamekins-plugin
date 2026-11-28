@@ -1,5 +1,9 @@
 # Eventos xAPI pendentes
 
+> Histórico: este documento descreve a prova anterior com **GamAPI**, atualmente
+> denominada **GamiRecord**. Seus resultados e configurações não foram migrados.
+> Para a implementação vigente, consulte [Gamekins + GamiRecord](gamirecord-integration.md).
+
 > Leitura vigente (27/11/2026): este guia preserva a sequência histórica de implementação.
 > Trechos de etapas iniciais sobre Method Coverage exclusivo, score local ativo e coluna
 > de pontos globais não descrevem a versão atual. Consulte a [consolidação técnica](gamapi-tcc-technical-report.md)

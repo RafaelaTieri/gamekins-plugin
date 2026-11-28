@@ -1,5 +1,9 @@
 # Migração da autoridade de recompensas — Etapas 1 a 5
 
+> Histórico: este documento descreve a prova anterior com **GamAPI**, atualmente
+> denominada **GamiRecord**. Seus resultados e configurações não foram migrados.
+> Para a implementação vigente, consulte [Gamekins + GamiRecord](gamirecord-integration.md).
+
 > Endereços localhost/127.0.0.1 neste documento são exemplos locais ou referências
 > históricas do ambiente de validação, não serviços públicos. Use os endpoints da sua
 > instalação. Os resultados e identificadores históricos permanecem preservados.

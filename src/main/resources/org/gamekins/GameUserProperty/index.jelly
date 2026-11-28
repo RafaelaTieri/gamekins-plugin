@@ -6,25 +6,25 @@
         </l:side-panel>
         <l:main-panel>
             <h1>Achievements</h1>
-            <p>Badges awarded by GamAPI for this participant and the selected project and application.</p>
+            <p>Badges awarded by GamiRecord for this participant and the selected project and application.</p>
             <label for="projects">Choose your project</label>
             <select id="projects" data-job-base-url="${rootURL}/job/">
-                <j:forEach var="project" items="${it.gamApiParticipantProjects}">
+                <j:forEach var="project" items="${it.gamiRecordParticipantProjects}">
                     <option value="${project}">${project}</option>
                 </j:forEach>
             </select>
-            <j:if test="${it.gamApiParticipantProjects.size() == 0}">
+            <j:if test="${it.gamiRecordParticipantProjects.size() == 0}">
                 <p id="no-badge-projects">No readable participating projects are available.</p>
             </j:if>
             <p><a id="projectLink" hidden="hidden">Go to project leaderboard</a></p>
-            <section id="gamapi-badges" aria-labelledby="gamapi-badges-title"
-                     data-query-url="${rootURL}/${it.user.url}/achievements/gamApiBadges">
-                <h2 id="gamapi-badges-title">GamAPI badges</h2>
-                <div id="gamapi-badges-status" role="status" aria-live="polite">Select a project to load GamAPI badges</div>
-                <ul id="gamapi-badges-list"/>
+            <section id="gamirecord-badges" aria-labelledby="gamirecord-badges-title"
+                     data-query-url="${rootURL}/${it.user.url}/achievements/gamiRecordBadges">
+                <h2 id="gamirecord-badges-title">GamiRecord badges</h2>
+                <div id="gamirecord-badges-status" role="status" aria-live="polite">Select a project to load GamiRecord badges</div>
+                <ul id="gamirecord-badges-list"/>
             </section>
-            <noscript>Enable JavaScript to select a project and load GamAPI badges.</noscript>
-            <script src="${rootURL}/plugin/gamekins/scripts/GamApiBadges.js" type="text/javascript"/>
+            <noscript>Enable JavaScript to select a project and load GamiRecord badges.</noscript>
+            <script src="${rootURL}/plugin/gamekins/scripts/GamiRecordBadges.js" type="text/javascript"/>
             <script src="${rootURL}/plugin/gamekins/scripts/GameUserPropertyIndex.js" type="text/javascript"/>
         </l:main-panel>
     </l:layout>

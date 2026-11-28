@@ -94,7 +94,7 @@ class LegacyAchievementQuestPersistenceTest : FeatureSpec({
         p.seedHistoricalLocalScore(project, 1) // Frozen pre-cutover snapshot.
         repeat(2) { p.completeAchievement(project, achievement("Existing $it")) }
         repeat(3) { otherProperty.completeAchievement(project, achievement("Other user $it")) }
-        val tasks = (User.XSTREAM.fromXML(javaClass.getResource("/gamapi/legacy-achievement-tasks-v1.xml")!!.readText()) as List<*>)
+        val tasks = (User.XSTREAM.fromXML(javaClass.getResource("/gamirecord/legacy-achievement-tasks-v1.xml")!!.readText()) as List<*>)
             .map { it as SolveAchievementQuestTask }
         p.newQuestTask(project, tasks[0])
         repeat(2) { p.completeAchievement(otherProject, achievement("Other project $it")) }

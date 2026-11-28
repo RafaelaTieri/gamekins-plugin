@@ -30,7 +30,7 @@ import org.kohsuke.stapler.StaplerProxy
  */
 class FolderLeaderboardAction(val job: AbstractItem) : ProminentProjectAction, StaplerProxy {
 
-    /** Navigate to readable project rankings; GamAPI has no cross-project or team ranking. */
+    /** Navigate to readable project rankings; GamiRecord has no cross-project or team ranking. */
     fun getProjects(): List<AbstractItem> {
         job.checkPermission(Item.READ)
         return Jenkins.get().getAllItems(Job::class.java).filter {
@@ -59,15 +59,15 @@ class FolderLeaderboardAction(val job: AbstractItem) : ProminentProjectAction, S
     /**
      * Returns the details of all users participating in all subprojects.
      */
-    @Deprecated("Local ranking retired; use GamAPI or the operational participant directory")
+    @Deprecated("Local ranking retired; use GamiRecord or the operational participant directory")
     fun getUserDetails(): List<ActionUtil.UserDetails> {
         job.checkPermission(Item.READ)
-        throw UnsupportedOperationException("Local ranking is retired; use project GamAPI rankings")
+        throw UnsupportedOperationException("Local ranking is retired; use project GamiRecord rankings")
     }
 
-    @Deprecated("Local team ranking retired; GamAPI has no team ranking contract")
+    @Deprecated("Local team ranking retired; GamiRecord has no team ranking contract")
     fun getTeamDetails(): List<ActionUtil.TeamDetails> {
         job.checkPermission(Item.READ)
-        throw UnsupportedOperationException("Local ranking is retired; use project GamAPI rankings")
+        throw UnsupportedOperationException("Local ranking is retired; use project GamiRecord rankings")
     }
 }

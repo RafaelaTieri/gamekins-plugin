@@ -26,7 +26,7 @@ import org.gamekins.event.EventHandler
 import org.gamekins.event.user.*
 import org.gamekins.file.FileDetails
 import org.gamekins.file.SourceFileDetails
-import org.gamekins.gamapi.GamApiCompletionRecorder
+import org.gamekins.gamirecord.GamiRecordCompletionRecorder
 import org.gamekins.property.GameJobProperty
 import org.gamekins.property.GameMultiBranchProperty
 import org.gamekins.property.GameProperty
@@ -152,7 +152,7 @@ object PublisherUtil {
 
         var solved = 0
         for (challenge in property.getCurrentChallenges(parameters.projectName)) {
-            val integrated = GamApiCompletionRecorder().checkAndComplete(run, property, parameters, challenge, listener)
+            val integrated = GamiRecordCompletionRecorder().checkAndComplete(run, property, parameters, challenge, listener)
             if (integrated ?: challenge.isSolved(parameters, run, listener)) {
                 if (integrated == null) {
                     property.completeChallenge(parameters.projectName, challenge)

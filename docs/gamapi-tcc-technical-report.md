@@ -1,5 +1,9 @@
 # Relatório técnico consolidado — integração Gamekins + GamAPI + Ralph LRS
 
+> Histórico: este documento descreve a prova anterior com **GamAPI**, atualmente
+> denominada **GamiRecord**. Seus resultados e configurações não foram migrados.
+> Para a implementação vigente, consulte [Gamekins + GamiRecord](gamirecord-integration.md).
+
 > Endereços localhost/127.0.0.1 neste documento são exemplos locais ou referências
 > históricas do ambiente de validação, não serviços públicos. Use os endpoints da sua
 > instalação. Os resultados e identificadores históricos permanecem preservados.

@@ -160,11 +160,11 @@ $extra
             rule.before()
             try {
                 rule.jenkins.getExtensionList(hudson.model.AsyncPeriodicWork::class.java)
-                    .filterIsInstance<org.gamekins.gamapi.GamApiSourceReconciliation>().forEach { it.cancel() }
+                    .filterIsInstance<org.gamekins.gamirecord.GamiRecordSourceReconciliation>().forEach { it.cancel() }
                 io.mockk.mockkStatic(org.gamekins.event.EventHandler::class)
                 io.mockk.every { org.gamekins.event.EventHandler.addEvent(any()) } returns Unit
                 val job = rule.createFreeStyleProject("fixture")
-                job.addProperty(org.gamekins.gamapi.GamApiJobProperty(true, "http://127.0.0.1:1",
+                job.addProperty(org.gamekins.gamirecord.GamiRecordJobProperty(true, "http://127.0.0.1:1",
                     "urn:app:fixture", "urn:project:fixture", "urn:challenge:method").also {
                     it.branchCoverageChallengeIri = "urn:challenge:branch"
                 })
@@ -188,21 +188,21 @@ $extra
                 check("checkSolvable", property)
                 property.getCurrentChallenges("fixture").size shouldBe 0
                 property.getRejectedChallenges("fixture").size shouldBe 0
-                val origin = property.getGamApiCompletionSources().single()
+                val origin = property.getGamiRecordCompletionSources().single()
                 val payload = origin.statementJson!!
                 val json = com.fasterxml.jackson.module.kotlin.jacksonObjectMapper().readTree(payload)
                 json["object"]["id"].asText() shouldBe "urn:challenge:branch"
                 json["verb"]["id"].asText() shouldBe "http://adlnet.gov/expapi/verbs/completed"
-                val store = org.gamekins.gamapi.XApiPendingEventStore(job)
+                val store = org.gamekins.gamirecord.XApiPendingEventStore(job)
                 store.pending().single().statementJson shouldBe payload
                 check("checkSolved", property) shouldBe 0
                 User.reload()
                 val restored = User.getById(user.id, false)!!.getProperty(org.gamekins.GameUserProperty::class.java)
                 check("checkSolved", restored) shouldBe 0
-                org.gamekins.gamapi.GamApiCompletionRecorder().reconcile(restored, job, TaskListener.NULL)
+                org.gamekins.gamirecord.GamiRecordCompletionRecorder().reconcile(restored, job, TaskListener.NULL)
                 restored.getCompletedChallenges("fixture").size shouldBe 1
-                restored.getGamApiCompletionSources().single().completionId shouldBe origin.completionId
-                restored.getGamApiCompletionSources().single().statementJson shouldBe payload
+                restored.getGamiRecordCompletionSources().single().completionId shouldBe origin.completionId
+                restored.getGamiRecordCompletionSources().single().statementJson shouldBe payload
                 store.pending().size shouldBe 1
                 job.builds.size shouldBe 0
             } finally {

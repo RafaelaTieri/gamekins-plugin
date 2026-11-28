@@ -19,7 +19,7 @@ import org.gamekins.achievement.Achievement
 import org.gamekins.challenge.BuildChallenge
 import org.gamekins.event.EventHandler
 import org.gamekins.event.user.*
-import org.gamekins.gamapi.GamApiJobProperty
+import org.gamekins.gamirecord.GamiRecordJobProperty
 import org.gamekins.property.GameJobProperty
 import org.gamekins.questtask.SolveAchievementQuestTask
 import org.gamekins.questtask.SolveChallengesQuestTask
@@ -47,7 +47,7 @@ class LocalRewardsRetirementTest : FeatureSpec({
         "Historical description", title, false, hashMapOf("solveNumber" to "1"))
     fun fixture(enabled: Boolean = true): Fixture {
         val job = rule.createFreeStyleProject("retired-${++number}")
-        job.addProperty(GamApiJobProperty(enabled, "http://127.0.0.1:1", "urn:app:fixture",
+        job.addProperty(GamiRecordJobProperty(enabled, "http://127.0.0.1:1", "urn:app:fixture",
             "urn:project:fixture", "urn:challenge:fixture"))
         job.addProperty(GameJobProperty(job, true, true, true, false, 3, 1, 2, false, 50, "", false))
         val user = (rule.jenkins.securityRealm as HudsonPrivateSecurityRealm).createAccount("retired-$number", "fixture-only")
@@ -131,7 +131,7 @@ class LocalRewardsRetirementTest : FeatureSpec({
             val f = fixture()
             f.property.completeAchievement(f.job.fullName, achievement())
             val xml = f.property.printToXML(f.job.fullName, "")
-            xml.contains("rewardAuthority=\"GamAPI\"") shouldBe true
+            xml.contains("rewardAuthority=\"GamiRecord\"") shouldBe true
             xml.contains("<HistoricalLocalRewards frozen=\"true\" storedScore=\"73\"/>") shouldBe true
             xml.contains("<HistoricalLocalAchievements") shouldBe true
             xml.substringBefore(">").contains("score=") shouldBe false
@@ -172,8 +172,8 @@ class LocalRewardsRetirementTest : FeatureSpec({
                     verify(exactly = 0) { EventHandler.addEvent(ofType<AchievementSolvedEvent>()) }
                     verify(exactly = 0) { EventHandler.addEvent(ofType<AchievementProgressedEvent>()) }
                     verify(exactly = 0) { EventHandler.addEvent(ofType<BadgeEarnedEvent>()) }
-                    f.property.getGamApiCompletionSources().size shouldBe if (enabled) 1 else 0
-                    if (enabled) f.property.getGamApiCompletionSources().single().blockedReason shouldBe "MISSING_CHALLENGE_IRI"
+                    f.property.getGamiRecordCompletionSources().size shouldBe if (enabled) 1 else 0
+                    if (enabled) f.property.getGamiRecordCompletionSources().single().blockedReason shouldBe "MISSING_CHALLENGE_IRI"
                 } finally { unmockkStatic(EventHandler::class) }
                 User.reload()
                 val restored = User.getById(f.user.id, false)!!.getProperty(GameUserProperty::class.java)

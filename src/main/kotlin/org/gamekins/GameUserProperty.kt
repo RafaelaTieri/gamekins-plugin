@@ -26,9 +26,9 @@ import org.gamekins.achievement.Achievement
 import org.gamekins.achievement.BadgeAchievement
 import org.gamekins.achievement.ProgressAchievement
 import org.gamekins.challenge.CoverageChallenge
-import org.gamekins.gamapi.GamApiCompletionSource
-import org.gamekins.gamapi.GamApiBadgesReader
-import org.gamekins.gamapi.GamApiJobProperty
+import org.gamekins.gamirecord.GamiRecordCompletionSource
+import org.gamekins.gamirecord.GamiRecordBadgesReader
+import org.gamekins.gamirecord.GamiRecordJobProperty
 import jenkins.model.Jenkins
 import hudson.util.HttpResponses
 import org.springframework.security.access.AccessDeniedException
@@ -54,7 +54,7 @@ import kotlin.collections.HashMap
 class GameUserProperty : UserProperty(), Action, StaplerProxy {
 
     /** Profile navigation includes readable participating jobs, including disabled integrations. */
-    fun getGamApiParticipantProjects(): List<String> {
+    fun getGamiRecordParticipantProjects(): List<String> {
         Jenkins.get().checkPermission(Jenkins.READ)
         return participation.keys.filter { name ->
             try {
@@ -64,27 +64,27 @@ class GameUserProperty : UserProperty(), Action, StaplerProxy {
     }
 
     /** Only advertise participating jobs the viewer may read; never choose a global default job. */
-    fun getGamApiBadgeProjects(): List<String> {
+    fun getGamiRecordBadgeProjects(): List<String> {
         Jenkins.get().checkPermission(Jenkins.READ)
         return participation.keys.filter { name ->
             try {
                 val job = Jenkins.get().getItemByFullName(name, Job::class.java)
-                job?.hasPermission(Item.READ) == true && job.getProperty(GamApiJobProperty::class.java)?.enabled == true
+                job?.hasPermission(Item.READ) == true && job.getProperty(GamiRecordJobProperty::class.java)?.enabled == true
             } catch (e: AccessDeniedException) { false }
         }.sorted()
     }
 
     /** A profile read using the selected job's configuration and this profile's actor identity. */
-    fun doGamApiBadges(@QueryParameter projectName: String?): HttpResponse {
+    fun doGamiRecordBadges(@QueryParameter projectName: String?): HttpResponse {
         Jenkins.get().checkPermission(Jenkins.READ)
         val job = projectName?.takeIf { it.isNotBlank() }?.let {
             Jenkins.get().getItemByFullName(it, Job::class.java)
         }
         job?.checkPermission(Item.READ)
         val result = when {
-            job == null -> GamApiBadgesReader.Result(GamApiBadgesReader.State.MISSING_CONFIGURATION)
-            !isParticipating(job.fullName) -> GamApiBadgesReader.Result(GamApiBadgesReader.State.NOT_PARTICIPANT)
-            else -> GamApiBadgesReader.shared.read(job, user)
+            job == null -> GamiRecordBadgesReader.Result(GamiRecordBadgesReader.State.MISSING_CONFIGURATION)
+            !isParticipating(job.fullName) -> GamiRecordBadgesReader.Result(GamiRecordBadgesReader.State.NOT_PARTICIPANT)
+            else -> GamiRecordBadgesReader.shared.read(job, user)
         }
         return HttpResponses.okJSON(mapOf("state" to result.state.name, "text" to result.text,
             "badges" to result.badges.map { mapOf("badgeIri" to it.badgeIri, "name" to it.name,
@@ -117,47 +117,47 @@ class GameUserProperty : UserProperty(), Action, StaplerProxy {
     private var sentChallengesCount: HashMap<String, Int> = HashMap()
     private var receivedChallengesCount: HashMap<String, Int> = HashMap()
 
-    // Nullable for user XML saved before GamAPI integration. No historical challenges are imported.
-    private var gamApiCompletionSources: CopyOnWriteArrayList<GamApiCompletionSource>? = null
-    @Transient internal var gamApiSourcesNeedSave: Boolean = false
+    // Nullable for user XML saved before GamiRecord integration. No historical challenges are imported.
+    private var gamiRecordCompletionSources: CopyOnWriteArrayList<GamiRecordCompletionSource>? = null
+    @Transient internal var gamiRecordSourcesNeedSave: Boolean = false
         private set
 
-    fun getGamApiCompletionSources(): List<GamApiCompletionSource> = synchronized(user) {
-        gamApiCompletionSources?.toList().orEmpty()
+    fun getGamiRecordCompletionSources(): List<GamiRecordCompletionSource> = synchronized(user) {
+        gamiRecordCompletionSources?.toList().orEmpty()
     }
 
     /** User.save() takes this same monitor, so it cannot serialize a partial transition. */
-    internal fun recordGamApiCompletion(source: GamApiCompletionSource): Boolean = synchronized(user) {
+    internal fun recordGamiRecordCompletion(source: GamiRecordCompletionSource): Boolean = synchronized(user) {
         require(source.userId == user.id)
         val challenges = currentChallenges[source.projectName] ?: return@synchronized false
         if (challenges.none { it === source.challengeInstance() } ||
-            gamApiCompletionSources?.any { it.challengeInstance() === source.challengeInstance() } == true) return@synchronized false
-        val sources = gamApiCompletionSources ?: CopyOnWriteArrayList<GamApiCompletionSource>().also {
-            gamApiCompletionSources = it
+            gamiRecordCompletionSources?.any { it.challengeInstance() === source.challengeInstance() } == true) return@synchronized false
+        val sources = gamiRecordCompletionSources ?: CopyOnWriteArrayList<GamiRecordCompletionSource>().also {
+            gamiRecordCompletionSources = it
         }
         sources.add(source)
         completedChallenges.computeIfAbsent(source.projectName) { CopyOnWriteArrayList() }.add(source.challengeInstance())
         challenges.removeIf { it === source.challengeInstance() }
-        gamApiSourcesNeedSave = true
+        gamiRecordSourcesNeedSave = true
         true
     }
 
-    internal fun updateGamApiCompletionSource(source: GamApiCompletionSource) = synchronized(user) {
-        val sources = gamApiCompletionSources ?: error("Missing GamAPI source")
+    internal fun updateGamiRecordCompletionSource(source: GamiRecordCompletionSource) = synchronized(user) {
+        val sources = gamiRecordCompletionSources ?: error("Missing GamiRecord source")
         val index = sources.indexOfFirst { it.completionId == source.completionId }
         require(index >= 0 && sources[index].statementJson == null)
         sources[index] = source
-        gamApiSourcesNeedSave = true
+        gamiRecordSourcesNeedSave = true
     }
 
-    internal fun confirmGamApiSourcesSaved() { gamApiSourcesNeedSave = false }
+    internal fun confirmGamiRecordSourcesSaved() { gamiRecordSourcesNeedSave = false }
 
     /**
      * Retired local grant API. The persisted score field is historical only.
      */
     @Deprecated("Local rewards are retired; retained for binary compatibility, not for granting points")
     fun addScore(projectName: String, score: Int) {
-        throw UnsupportedOperationException("Local rewards are retired; use GamAPI rewards")
+        throw UnsupportedOperationException("Local rewards are retired; use GamiRecord rewards")
     }
 
     /**
@@ -454,11 +454,11 @@ class GameUserProperty : UserProperty(), Action, StaplerProxy {
     }
 
     /**
-     * Retired derived local balance API. Query GamAPI instead.
+     * Retired derived local balance API. Query GamiRecord instead.
      */
-    @Deprecated("Local balances are retired; query GamAPI instead")
+    @Deprecated("Local balances are retired; query GamiRecord instead")
     fun getScore(projectName: String): Int {
-        throw UnsupportedOperationException("Local rewards are retired; use GamAPI rewards")
+        throw UnsupportedOperationException("Local rewards are retired; use GamiRecord rewards")
     }
 
     override fun getTarget(): Any? {
@@ -614,7 +614,7 @@ class GameUserProperty : UserProperty(), Action, StaplerProxy {
     fun printToXML(projectName: String, indentation: String): String {
         val print = StringBuilder()
         print.append(indentation).append("<User id=\"").append(pseudonym).append("\" project=\"")
-                .append(projectName).append("\" rewardAuthority=\"GamAPI\">\n")
+                .append(projectName).append("\" rewardAuthority=\"GamiRecord\">\n")
         print.append(indentation).append("    <HistoricalLocalRewards frozen=\"true\" storedScore=\"")
             .append(score[projectName]).append("\"/>\n")
 

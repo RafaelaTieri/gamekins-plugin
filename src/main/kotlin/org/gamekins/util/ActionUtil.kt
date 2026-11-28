@@ -367,15 +367,15 @@ object ActionUtil {
     /**
      * Returns the details of all teams of the current project.
      */
-    @Deprecated("Local team ranking retired; GamAPI has no team ranking contract")
+    @Deprecated("Local team ranking retired; GamiRecord has no team ranking contract")
     fun getTeamDetails(job: AbstractItem): List<TeamDetails> {
-        throw UnsupportedOperationException("Local ranking is retired; use GamAPI project rankings")
+        throw UnsupportedOperationException("Local ranking is retired; use GamiRecord project rankings")
     }
 
     /**
      * Returns the details of all users participating in the current project.
      */
-    @Deprecated("Local ranking retired; use GamAPI or the operational participant directory")
+    @Deprecated("Local ranking retired; use GamiRecord or the operational participant directory")
     fun getUserDetails(job: AbstractItem): List<UserDetails> {
         throw UnsupportedOperationException("Local ranking is retired; use getParticipants for challenge transfers")
     }

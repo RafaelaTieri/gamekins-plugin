@@ -11,21 +11,22 @@ their project more thoroughly and therefore to increase the quality of the softw
 - [Java Version 17](https://adoptium.net/temurin/releases/?package=jdk&version=17)
 - [Apache Maven](https://maven.apache.org/install.html)
 
-### GamAPI integration in this fork
+### GamiRecord integration in this fork
 
-This fork connects Gamekins to GamAPI through persistent xAPI completion statements
+This fork connects Gamekins to GamiRecord through persistent xAPI completion statements
 stored in Ralph LRS. Gamekins remains responsible for generating and checking challenges;
-GamAPI provides points, badges and project rankings. The integration supports Method,
+GamiRecord provides points, badges and project rankings. The integration supports Method,
 Class, Line and Branch Coverage, Test, Build and Mutation Challenges. Quests and Quest
 Tasks are outside the integration scope. Historical local rewards are retained as data;
-the current reward views use GamAPI.
+the current reward views use GamiRecord.
 
-Start with the [installation and configuration guide](docs/gamapi-installation.md)
-(Portuguese), and see the [technical report](docs/gamapi-tcc-technical-report.md) for
+Start with the [installation and configuration guide](docs/gamirecord-installation.md)
+(Portuguese), and see the [technical report](docs/gamirecord-integration.md) for
 validation and limitations. The gamekins-demo repository is an auxiliary Java test
 project, not a new educational application. Integration is disabled by default.
-The [publication inventory](docs/gamapi-publication-review.md) lists the proposed files
-and privacy checks; no staging or publication is performed by that document.
+The previous [GamAPI proof of concept](docs/gamapi-tcc-technical-report.md) is historical:
+its statements, UUIDs and rewards are preserved without migration. This version requires
+a new isolated Jenkins configuration and the current GamiRecord vocabulary.
 
 ### Project requirements
 - [Java](https://adoptium.net/) (fully supported) or [Kotlin](https://kotlinlang.org/) (partially supported)
@@ -116,7 +117,7 @@ messages, will be logged at the end of the **Console Output** of the run.
 
 #### Leaderboard
 After activating Gamekins, a new entry named **Leaderboard** on the left side panel of the project is displayed. It
-displays the configured GamAPI project's top ten participants in this fork.
+displays the configured GamiRecord project's top ten participants in this fork.
 The local participant/team directory is separate; there is no computed team ranking.
 Missing participants must not be interpreted as having zero points. The integration
 guide explains configuration, permissions and the 30-second server cache.
@@ -133,7 +134,7 @@ instance and privacy promises.
 
 #### Additional help
 Participating users can find task help on the **Challenges** page. The current
-Leaderboard presents the GamAPI ranking and a separate participant directory.
+Leaderboard presents the GamiRecord ranking and a separate participant directory.
 
 ### Extensibility
 There are two possible ways to add Challenges to the current version of Gamekins:
@@ -145,9 +146,9 @@ You can create a Pull-Request with new Challenges and features, which will be ch
 You can also add Gamekins as a dependencies to your own plugin. 
 
 Challenge generation remains extensible as described below, but additional challenge
-classes are not automatically exported by the GamAPI mapper. The original achievement
+classes are not automatically exported by the GamiRecord mapper. The original achievement
 extension APIs below are retained for historical compatibility; this fork does not use
-them for active reward granting. Configure new external reward rules in GamAPI.
+them for active reward granting. Configure new external reward rules in GamiRecord.
 
 Add your Challenges to the default Challenges of Gamekins in this way:
 

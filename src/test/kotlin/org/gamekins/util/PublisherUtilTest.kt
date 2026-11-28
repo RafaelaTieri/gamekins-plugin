@@ -88,7 +88,7 @@ class PublisherUtilTest : FeatureSpec( {
         parameters.projectCoverage = 80.0
         parameters.workspace = path
 
-        every { job.getProperty(org.gamekins.gamapi.GamApiJobProperty::class.java) } returns null
+        every { job.getProperty(org.gamekins.gamirecord.GamiRecordJobProperty::class.java) } returns null
         every { run.parent } returns job
         every { job.parent } returns project
         every { project.properties } returns

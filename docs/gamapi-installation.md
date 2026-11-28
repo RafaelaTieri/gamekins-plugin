@@ -1,5 +1,9 @@
 # Instalação e utilização da integração Gamekins + GamAPI
 
+> Histórico: este documento descreve a prova anterior com **GamAPI**, atualmente
+> denominada **GamiRecord**. Seus resultados e configurações não foram migrados.
+> Para a implementação vigente, consulte [Gamekins + GamiRecord](gamirecord-integration.md).
+
 Este fork usa o **Gamekins como aplicação educacional existente**. Jenkins executa
 o plugin e os builds; Gamekins gera/verifica desafios; GamAPI recebe conclusões xAPI,
 aplica seu catálogo/regras e oferece consultas; Ralph LRS persiste atividades e recompensas.

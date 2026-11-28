@@ -16,7 +16,7 @@ import org.eclipse.jgit.lib.PersonIdent
 import org.gamekins.GamePublisherDescriptor
 import org.gamekins.GameUserProperty
 import org.gamekins.event.EventHandler
-import org.gamekins.gamapi.GamApiSourceReconciliation
+import org.gamekins.gamirecord.GamiRecordSourceReconciliation
 import org.gamekins.util.Constants.Parameters
 import org.gamekins.util.GitUtil
 import org.gamekins.util.JUnitUtil
@@ -39,7 +39,7 @@ class TestChallengeContextTest : FeatureSpec({
     beforeSpec {
         rule.before()
         rule.jenkins.getExtensionList(AsyncPeriodicWork::class.java)
-            .filterIsInstance<GamApiSourceReconciliation>().forEach { it.cancel() }
+            .filterIsInstance<GamiRecordSourceReconciliation>().forEach { it.cancel() }
         val realm = HudsonPrivateSecurityRealm(false)
         participant = realm.createAccount("test-participant", "fixture-password")
         participant.addProperty(Mailer.UserProperty(participantIdent.emailAddress))

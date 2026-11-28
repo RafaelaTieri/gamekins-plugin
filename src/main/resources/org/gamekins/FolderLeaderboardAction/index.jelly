@@ -6,7 +6,7 @@
         </l:side-panel>
         <l:main-panel>
             <h1>Project rankings</h1>
-            <p>GamAPI provides rankings per project. Team rankings and rankings aggregated across projects are not available. Choose a project to view its ranking and participants.</p>
+            <p>GamiRecord provides rankings per project. Team rankings and rankings aggregated across projects are not available. Choose a project to view its ranking and participants.</p>
             <ul id="project-rankings">
                 <j:forEach var="project" items="${it.projects}">
                     <li><a href="${rootURL}/${project.url}leaderboard/">${project.fullDisplayName}</a></li>

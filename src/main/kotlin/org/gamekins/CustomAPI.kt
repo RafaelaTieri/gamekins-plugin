@@ -410,8 +410,8 @@ class CustomAPI : RootAction {
             ?: throw FormValidation.error("Unknown job")
         item.checkPermission(hudson.model.Item.READ)
         return JsonHttpResponse(JSONObject.fromObject(mapOf(
-            "error" to "LOCAL_REWARDS_RETIRED", "rewardAuthority" to "GamAPI",
-            "message" to "Use the project's GamAPI leaderboard and participant badges; local rewards are frozen"
+            "error" to "LOCAL_REWARDS_RETIRED", "rewardAuthority" to "GamiRecord",
+            "message" to "Use the project's GamiRecord leaderboard and participant badges; local rewards are frozen"
         )), 410)
     }
 

@@ -24,14 +24,14 @@ import org.gamekins.event.Event
 import org.gamekins.event.EventHandler
 import org.gamekins.event.user.*
 import org.gamekins.file.FileDetails
-import org.gamekins.gamapi.GamApiJobProperty
+import org.gamekins.gamirecord.GamiRecordJobProperty
 import org.gamekins.questtask.SolveAchievementQuestTask
 import org.gamekins.questtask.SolveChallengesQuestTask
 import org.gamekins.util.Constants.Parameters
 import org.gamekins.util.PropertyUtil
 import org.gamekins.util.PublisherUtil
 
-/** Operational characterization updated for the Stage 4 reward cutover. See docs/gamapi-reward-migration.md. */
+/** Operational characterization updated for the Stage 4 reward cutover. See docs/gamirecord-integration.md. */
 class LocalRewardCharacterizationTest : FeatureSpec({
     val events = arrayListOf<Event>()
     beforeSpec {
@@ -60,7 +60,7 @@ class LocalRewardCharacterizationTest : FeatureSpec({
         property.getProgressAchievements("project").clear()
         property.getBadgeAchievements("project").clear()
         val job = mockk<Job<*, *>>()
-        every { job.getProperty(GamApiJobProperty::class.java) } returns null
+        every { job.getProperty(GamiRecordJobProperty::class.java) } returns null
         val run = mockk<Run<*, *>>()
         every { run.parent } returns job
         return Fixture(property, user, run, Parameters(projectName = "project", branch = "main"))
@@ -120,7 +120,7 @@ class LocalRewardCharacterizationTest : FeatureSpec({
             legacyScore(f) shouldBe 0
             shouldThrow<UnsupportedOperationException> { f.property.getScore("project") }
             events.filterIsInstance<ChallengeSolvedEvent>().size shouldBe 1
-            f.property.getGamApiCompletionSources() shouldBe emptyList()
+            f.property.getGamiRecordCompletionSources() shouldBe emptyList()
         }
 
         scenario("Unsolved challenges retain their state and receive no credit") {
@@ -141,7 +141,7 @@ class LocalRewardCharacterizationTest : FeatureSpec({
             f.property.getCurrentChallenges("project").size shouldBe 0
             f.property.getCompletedChallenges("project").size shouldBe 0
             legacyScore(f) shouldBe 0
-            f.property.getGamApiCompletionSources() shouldBe emptyList()
+            f.property.getGamiRecordCompletionSources() shouldBe emptyList()
         }
 
         scenario("A stored challenge solved in storage is rejected without completion or reward") {
@@ -159,7 +159,7 @@ class LocalRewardCharacterizationTest : FeatureSpec({
             shouldThrow<UnsupportedOperationException> { f.property.getScore("project") }
             events.filterIsInstance<ChallengeUnsolvableEvent>().size shouldBe 1
             events.filterIsInstance<ChallengeSolvedEvent>().size shouldBe 0
-            f.property.getGamApiCompletionSources() shouldBe emptyList()
+            f.property.getGamiRecordCompletionSources() shouldBe emptyList()
         }
 
         scenario("Completed quests preserve steps without granting local points") {
@@ -174,7 +174,7 @@ class LocalRewardCharacterizationTest : FeatureSpec({
             shouldThrow<UnsupportedOperationException> { f.property.getScore("project") }
             events.filterIsInstance<QuestStepSolvedEvent>().size shouldBe 1
             events.filterIsInstance<QuestSolvedEvent>().size shouldBe 1
-            f.property.getGamApiCompletionSources() shouldBe emptyList()
+            f.property.getGamiRecordCompletionSources() shouldBe emptyList()
             invoke("checkQuests", f) shouldBe 0
             legacyScore(f) shouldBe 0
         }
