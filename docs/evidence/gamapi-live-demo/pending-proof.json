@@ -1,0 +1,29 @@
+{
+    "verifiedAt":  "2026-11-25T16:28:04.707848200Z",
+    "persistedCurrentMethods":  [
+                                    {
+                                        "methodName":  "App()",
+                                        "created":  1794936127826,
+                                        "solved":  0
+                                    },
+                                    {
+                                        "methodName":  "App()",
+                                        "created":  1795131636497,
+                                        "solved":  0
+                                    }
+                                ],
+    "taskActionParticipantModel":  [
+
+                                   ],
+    "taskActionPath":  "job/gamekins-demo/challenges/",
+    "persistedOverlay":  true,
+    "lastBuild":  13,
+    "nextBuildNumber":  14,
+    "buildsExecutedDuringPreparation":  0,
+    "challengeLimit":  3,
+    "localPoints":  8,
+    "sourceCount":  1,
+    "visualBrowserInspection":  false,
+    "securityRealm":  "hudson.security.SecurityRealm$None",
+    "participantLoginReady":  false
+}

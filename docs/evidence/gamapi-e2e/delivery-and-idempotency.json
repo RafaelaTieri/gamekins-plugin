@@ -1,0 +1,22 @@
+{
+    "statementId":  "78c32cf5-f8e9-394d-97aa-4f9bed3ae1c0",
+    "completionId":  "f7541978-8743-4adb-8ae9-9cfe95200915",
+    "queueStatus":  "SENT",
+    "originalResponseWrapped":  true,
+    "originalGetHttp":  200,
+    "pointsBeforeNewCompletion":  2,
+    "pointsAfterAutomaticDelivery":  4,
+    "rewardCountBeforeReplay":  1,
+    "rewardStatementId":  "e5d21363-130d-542a-8520-cd6722ac5438",
+    "rewardPoints":  2,
+    "replayHttp":  201,
+    "replayReturnedSameStatementId":  false,
+    "pointsAfterReplay":  4,
+    "rewardCountAfterReplay":  1,
+    "rewardIdUnchanged":  true,
+    "queueBytesUnchanged":  true,
+    "statementJsonSha256":  "099f642fe4fca47498523694cde25c1031594d91b38de574d4e722e0f498724a",
+    "auditAdjustment":  "The initial audit incorrectly expected the original ID in the POST response. CreateStatementUseCase returns the reward statement. Acceptance, score and reward-count observations are unchanged.",
+    "idempotencyPassed":  true,
+    "controlledReplayCount":  1
+}

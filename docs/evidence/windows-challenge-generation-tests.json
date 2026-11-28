@@ -1,0 +1,187 @@
+{
+  "verifiedAtUtc": "2026-11-27T18:07:29.007277+00:00",
+  "result": "PASS",
+  "branch": "feat/gamapi-integration",
+  "scope": "Local isolated tests only. Maven compiles/tests this plugin. Native temporary Windows scripts; simulated Unix resolution/arguments. No Jenkins job builds or real PIT invocations, live-service statements, service restarts, real state edits or demo repository edits.",
+  "finalRegression": {
+    "suites": 16,
+    "cases": 305,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 4,
+    "passed": 301
+  },
+  "newRegressionCases": 21,
+  "broadInitialRun": {
+    "suites": 68,
+    "cases": 914,
+    "failures": 0,
+    "errors": 1,
+    "skipped": 7,
+    "passed": 906,
+    "note": "Only error: new replacement fixture invoked default User.getAll() without Jenkins. Fixture now isolates this lookup and all 10 generation scenarios passed on rerun."
+  },
+  "consolidatedLatestReports": {
+    "suites": 68,
+    "cases": 917,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 7,
+    "passed": 910,
+    "note": "Latest per-suite results across the broad run and affected-suite rerun, not a second monolithic full run."
+  },
+  "excludedTest": "GamApiCompletionRecorderTest: contains scheduled build and real-service URL; compiled, not executed.",
+  "commands": [
+    "mvn -DskipTests compile",
+    "mvn '-Dtest=*,!GamApiCompletionRecorderTest' '-Djacoco.skip=true' test",
+    "mvn '-Dtest=ChallengeFactoryTest,ChallengeGenerationFailureTest,MethodCoverageChallengeTest,MutationChallengeTest,QuestFactoryTest,QuestStepTest,GamApiAdditionalTypesTest,GamApiClassCompletionTest,GamApiMigrationRecoveryTest,XApiMigrationContractTest,XApiStatementMapperTest,LocalRewardCharacterizationTest,ActionUtilTest,MutationUtilTest,PitMavenRunnerTest,PublisherUtilTest' '-Djacoco.skip=true' test"
+  ],
+  "logs": [
+    "target/windows-generation-compile.log",
+    "target/windows-generation-full-tests.log",
+    "target/windows-generation-final-regression.log"
+  ],
+  "productionExistingFilesCompared": 339,
+  "modifiedFiles": [
+    "src/main/kotlin/org/gamekins/GamePublisher.kt",
+    "src/main/kotlin/org/gamekins/challenge/ChallengeFactory.kt",
+    "src/main/kotlin/org/gamekins/util/ActionUtil.kt",
+    "src/main/kotlin/org/gamekins/util/Constants.kt",
+    "src/main/kotlin/org/gamekins/util/MutationUtil.kt",
+    "src/test/kotlin/org/gamekins/util/ActionUtilTest.kt",
+    "src/test/kotlin/org/gamekins/migration/LocalRewardCharacterizationTest.kt"
+  ],
+  "createdFiles": [
+    "src/main/kotlin/org/gamekins/util/PitMavenRunner.kt",
+    "src/test/kotlin/org/gamekins/util/PitMavenRunnerTest.kt",
+    "src/test/kotlin/org/gamekins/challenge/ChallengeGenerationFailureTest.kt",
+    "docs/windows-challenge-generation.md",
+    "docs/evidence/windows-challenge-generation-tests.json"
+  ],
+  "gameJobPropertySha256": "335ed1717701ac83973e6d52787e198cb9847c88ead565e71a731f41680e313f",
+  "gameJobPropertyUnchanged": true,
+  "gamApiExistingProductionUnchanged": true,
+  "methodV1FixtureSha256": "6224143fc9a0a2a547babf11b4e4a378261c0ebbe66f949adc7a51a7fa4c556d",
+  "methodV1FixtureUnchanged": true,
+  "finalReports": [
+    {
+      "suite": "org.gamekins.challenge.ChallengeFactoryTest",
+      "cases": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    },
+    {
+      "suite": "org.gamekins.challenge.ChallengeGenerationFailureTest",
+      "cases": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "org.gamekins.challenge.MethodCoverageChallengeTest",
+      "cases": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "org.gamekins.challenge.MutationChallengeTest",
+      "cases": 32,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "org.gamekins.challenge.quest.QuestFactoryTest",
+      "cases": 47,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    },
+    {
+      "suite": "org.gamekins.challenge.quest.QuestStepTest",
+      "cases": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "org.gamekins.gamapi.GamApiAdditionalTypesTest",
+      "cases": 30,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "org.gamekins.gamapi.GamApiClassCompletionTest",
+      "cases": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "org.gamekins.gamapi.GamApiMigrationRecoveryTest",
+      "cases": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "org.gamekins.gamapi.XApiMigrationContractTest",
+      "cases": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "org.gamekins.gamapi.XApiStatementMapperTest",
+      "cases": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "org.gamekins.migration.LocalRewardCharacterizationTest",
+      "cases": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "org.gamekins.util.ActionUtilTest",
+      "cases": 26,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "org.gamekins.util.MutationUtilTest",
+      "cases": 61,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 2
+    },
+    {
+      "suite": "org.gamekins.util.PitMavenRunnerTest",
+      "cases": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "org.gamekins.util.PublisherUtilTest",
+      "cases": 24,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "limitations": [
+    "Native Unix/macOS and remote-agent execution not exercised here.",
+    "No real PIT run or Jenkins E2E; validate separately after restarting updated HPI JVM.",
+    "POM restoration is best-effort under JVM/agent/disk failure; no distributed transaction or journal.",
+    "Existing POM injection/root-workspace convention and UI remote-workspace reconstruction retained.",
+    "No automatic historical Dummy migration."
+  ]
+}

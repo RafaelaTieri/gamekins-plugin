@@ -1,0 +1,53 @@
+﻿{
+    "verifiedAt":  "2026-11-25T16:54:05.9461458Z",
+    "consoleReadOnlyResult":  {
+                                  "job":  "gamekins-demo",
+                                  "participant":  "gamekins-tester",
+                                  "localPoints":  8,
+                                  "lastBuild":  13,
+                                  "building":  false,
+                                  "currentChallenges":  [
+                                                            {
+                                                                "type":  "MethodCoverageChallenge",
+                                                                "description":  "Write a test to cover more lines of method App() in class App in package br.edu.tcc (created for branch 24c03a980fd66fe3592a8ceae90218f6e4005a9d)",
+                                                                "created":  1794936127826,
+                                                                "solved":  0,
+                                                                "points":  2
+                                                            },
+                                                            {
+                                                                "type":  "MethodCoverageChallenge",
+                                                                "description":  "Write a test to cover more lines of method App() in class App in package br.edu.tcc (created for branch 814ecdd7cb022c2ff94fc0a6300693bf4351b472)",
+                                                                "created":  1795131636497,
+                                                                "solved":  0,
+                                                                "points":  2
+                                                            },
+                                                            {
+                                                                "type":  "TestChallenge",
+                                                                "description":  "Write a new test in branch 814ecdd7cb022c2ff94fc0a6300693bf4351b472",
+                                                                "created":  1795131869950,
+                                                                "solved":  0,
+                                                                "points":  1
+                                                            }
+                                                        ]
+                              },
+    "pages":  [
+                  {
+                      "path":  "/job/gamekins-demo/leaderboard/",
+                      "httpStatus":  200,
+                      "participantMessage":  false,
+                      "hasGamApiPoints":  true
+                  },
+                  {
+                      "path":  "/job/gamekins-demo/challenges/",
+                      "httpStatus":  200,
+                      "participantMessage":  true,
+                      "hasGamApiPoints":  false
+                  },
+                  {
+                      "path":  "/script",
+                      "httpStatus":  200,
+                      "participantMessage":  false,
+                      "hasGamApiPoints":  false
+                  }
+              ]
+}

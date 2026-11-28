@@ -11,6 +11,22 @@ their project more thoroughly and therefore to increase the quality of the softw
 - [Java Version 17](https://adoptium.net/temurin/releases/?package=jdk&version=17)
 - [Apache Maven](https://maven.apache.org/install.html)
 
+### GamAPI integration in this fork
+
+This fork connects Gamekins to GamAPI through persistent xAPI completion statements
+stored in Ralph LRS. Gamekins remains responsible for generating and checking challenges;
+GamAPI provides points, badges and project rankings. The integration supports Method,
+Class, Line and Branch Coverage, Test, Build and Mutation Challenges. Quests and Quest
+Tasks are outside the integration scope. Historical local rewards are retained as data;
+the current reward views use GamAPI.
+
+Start with the [installation and configuration guide](docs/gamapi-installation.md)
+(Portuguese), and see the [technical report](docs/gamapi-tcc-technical-report.md) for
+validation and limitations. The gamekins-demo repository is an auxiliary Java test
+project, not a new educational application. Integration is disabled by default.
+The [publication inventory](docs/gamapi-publication-review.md) lists the proposed files
+and privacy checks; no staging or publication is performed by that document.
+
 ### Project requirements
 - [Java](https://adoptium.net/) (fully supported) or [Kotlin](https://kotlinlang.org/) (partially supported)
 - [JaCoCo](https://www.eclemma.org/jacoco/)
@@ -18,7 +34,8 @@ their project more thoroughly and therefore to increase the quality of the softw
 
 ### Development
 Clone the project and execute ```mvn hpi:run``` on the command line. This will start a Jenkins on
-http://localhost:8080/jenkins/ with the plugin installed.
+the development port (8080 by default) with the plugin installed. Use the exact URL and
+context printed in the console; localhost URLs refer to your own machine, not a public service.
 
 The plugin can also be opened by IntelliJ Idea and started by adding a new configuration with the command line
 argument ```hpi:run```. It can also be debugged this way.
@@ -27,14 +44,12 @@ Use the file ```Jenkinsfile``` for Continuous Integration without the invocation
 and ```Jenkinsfile-Gamekins``` with the execution of Gamekins.
 
 ### Installation
-To install the plugin on a dedicated Jenkins, the Jenkins must have version 2.249.3 or higher. Create the compiled 
-plugin by executing ```mvn clean package``` on the command line in the root project folder. The package is located in 
-the path ```<project-root>/target/gamekins.hpi```. The packed version can also be found in the current release 
-on Github.
-
-To install the plugin on a dedicated Jenkins, the Jenkins must have version 2.249.3 or higher. Create the compiled
-plugin by executing ```mvn clean package``` on the command line in the root project folder. The package is located in
-the path ```<project-root>/target/gamekins.hpi```.
+This fork requires Jenkins **2.426.1 or higher** and Java 17, as declared in pom.xml.
+Create the compiled plugin with ```mvn -DskipTests package``` in the root project folder.
+The package is located at ```<project-root>/target/gamekins.hpi```.
+Run the documented safe regression separately; see the integration guide before running
+unrestricted tests alongside real services. Upstream releases do not necessarily contain
+this fork's integration.
 
 On the Jenkins, navigate to the **Manage Plugins** settings in **Manage Jenkins**. Go to the **Advanced** tab and upload
 the plugin. After the first installation, the plugin should work without restarting the Jenkins, whereas an update of an
@@ -81,8 +96,8 @@ has to be enabled for each project. To do this, enable Gamekins for the project 
 the folder. It can be disabled in the same way and now configured in the desired project as described before.
 
 #### Folders
-In the configuration of a folder, the Leaderboard can be activated to show the cumulated progress of each user 
-participating in one of the sub-projects.
+In the configuration of a folder, the Leaderboard can be activated to provide links
+to readable project leaderboards. This fork does not aggregate points across projects.
 
 #### Adding teams and users
 In the configuration page of the job underneath the checkboxes of the Gamekins section, new teams can be added and 
@@ -101,7 +116,10 @@ messages, will be logged at the end of the **Console Output** of the run.
 
 #### Leaderboard
 After activating Gamekins, a new entry named **Leaderboard** on the left side panel of the project is displayed. It
-shows the current points of each participant and team for everyone who can see the project.
+displays the configured GamAPI project's top ten participants in this fork.
+The local participant/team directory is separate; there is no computed team ranking.
+Missing participants must not be interpreted as having zero points. The integration
+guide explains configuration, permissions and the 30-second server cache.
 
 #### Challenges
 In addition to the leaderboard page, each signed-in user, who is participating, can see their Challenges, Quests and 
@@ -114,8 +132,8 @@ information is not sent to the developers, which may come in future with the con
 instance and privacy promises.
 
 #### Additional help
-Users who have been added to a team in the job can access a **Help** section in the Leaderboard with a short 
-explanation of the Leaderboard itself, and the game in total.
+Participating users can find task help on the **Challenges** page. The current
+Leaderboard presents the GamAPI ranking and a separate participant directory.
 
 ### Extensibility
 There are two possible ways to add Challenges to the current version of Gamekins:
@@ -125,6 +143,11 @@ You can create a Pull-Request with new Challenges and features, which will be ch
 
 #### Dependency
 You can also add Gamekins as a dependencies to your own plugin. 
+
+Challenge generation remains extensible as described below, but additional challenge
+classes are not automatically exported by the GamAPI mapper. The original achievement
+extension APIs below are retained for historical compatibility; this fork does not use
+them for active reward granting. Configure new external reward rules in GamAPI.
 
 Add your Challenges to the default Challenges of Gamekins in this way:
 

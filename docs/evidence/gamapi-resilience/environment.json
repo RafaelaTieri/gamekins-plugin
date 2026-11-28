@@ -1,0 +1,11 @@
+{
+  "node": "v24.13.0",
+  "gamApi": "0.0.1",
+  "nest": "11.2.1",
+  "jenkins": "2.426.1",
+  "java": "17.0.12",
+  "maven": "3.9.16",
+  "kotlin": "1.9.10",
+  "os": "Windows 11 amd64",
+  "jacocoSkipped": true
+}

@@ -1,0 +1,241 @@
+{
+  "method": "Maven per-suite execution counts; scenario names extracted from source, not an independent JUnit case trace",
+  "suites": [
+    {
+      "suite": "GamApiBadgesReaderTest",
+      "observedExecuted": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "scenarioNamesFromSource": [
+        "Disabled or missing configuration does not look up identities or make requests",
+        "Absent, inferred, blank or invalid email is an explicit unavailable identity state",
+        "Only exact project and application matches are displayed, excluding unscoped history",
+        "No matching badges is distinct from a failed query",
+        "Cache keys include API, actor, project and application",
+        "Failures are cached briefly and an expired success is not shown during an outage",
+        "Interruption preserves cancellation"
+      ]
+    },
+    {
+      "suite": "GamApiBadgesUiTest",
+      "observedExecuted": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "scenarioNamesFromSource": [
+        "Original achievement sections are preserved and the profile endpoint omits actor data",
+        "Disabled integrations keep the original profile and make no request",
+        "Empty, missing email, missing job and unrelated participation are distinct",
+        "Job read permission applies to profile metadata and direct badge queries"
+      ]
+    },
+    {
+      "suite": "GamApiClientBadgesTest",
+      "observedExecuted": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "scenarioNamesFromSource": [
+        "GET preserves the API prefix, encodes actor identity and has a timeout",
+        "Empty lists and absent or null optional metadata are valid",
+        "Unadvertised image URLs are ignored and never fetched",
+        "HTTP 4xx and 5xx do not expose remote bodies",
+        "Invalid actor identifiers are rejected before any HTTP",
+        "Invalid JSON, wrong actors, inconsistent totals and metadata types are failures",
+        "Timeout and network errors remain failures rather than empty lists"
+      ]
+    },
+    {
+      "suite": "GamApiClientPointsTest",
+      "observedExecuted": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "scenarioNamesFromSource": [
+        "GET encodes the full actor mbox and preserves an API path prefix",
+        "Finite JSON numbers include legitimate zero and fractional totals",
+        "Unexpected responses cannot become a zero score",
+        "HTTP errors expose a status but not the response body",
+        "Timeouts and network failures propagate for the UI service to classify"
+      ]
+    },
+    {
+      "suite": "GamApiClientRankingTest",
+      "observedExecuted": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "scenarioNamesFromSource": [
+        "Read uses configured API prefix, project ID, top ten and a bounded GET",
+        "A valid empty project differs from a participant with zero points",
+        "Mailbox fallback names are redacted",
+        "Missing or invalid project identifiers never become URL paths",
+        "Nonexistent projects and HTTP 4xx or 5xx remain errors without response details",
+        "Invalid JSON, wrong projects and incompatible ranking rows are rejected",
+        "Timeouts and connection failures propagate without becoming empty rankings"
+      ]
+    },
+    {
+      "suite": "GamApiCompletionRecorderTest",
+      "observedExecuted": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "scenarioNamesFromSource": [
+        "Isolated worker recovers a durable completion after HTTP outage, reload and disable-enable",
+        "Source reconciliation during an in-flight publication cannot corrupt or revert SENT",
+        "Enabled PublisherUtil flow saves origin, completion and unchanged points in one user snapshot",
+        "Disabled integration preserves original completion and points without a source or queue",
+        "Unsupported challenges including DummyChallenge use the original flow without capture",
+        "A failed queue write after user persistence is repaired from disk without new IDs or points",
+        "Background recovery finds persisted sources after user reload",
+        "Missing email reserves and persists an identity, then maps once after correction",
+        "A failed user save cannot enqueue an unconfirmed source and does not repeat scoring",
+        "A crash before any successful user save leaves no durable completion or queue",
+        "An exception after a committed user save recovers the original completion identity",
+        "BulkChange cannot masquerade as a successful durable user save",
+        "Repeated reconciliation keeps SENT status and does not import old completions",
+        "Overlapping captures of one challenge produce one identity and one score update",
+        "Distinct instances with equal targets keep distinct IDs and their original points",
+        "Recovery respects disabling and preserves captured IRIs after configuration changes"
+      ]
+    },
+    {
+      "suite": "GamApiEventPublisherTest",
+      "observedExecuted": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "scenarioNamesFromSource": [
+        "HTTP 2xx persists SENT and sends the exact original JSON",
+        "Client errors remain pending with a durable hourly retry and safe diagnostics",
+        "HTTP 500 retries after five minutes using the same UUID and JSON",
+        "Transport timeout preserves the pending event without waiting for a real timeout",
+        "A real local HTTP connection lost after recording a request is retried only after its deadline",
+        "Connection failure preserves pending status",
+        "Lost response after acceptance retries the original statement unchanged",
+        "Failure persisting SENT after 2xx is recoverable by a repeated identical send",
+        "Disabled integration preserves pending data without even creating a client",
+        "Empty queues do not construct a client or send requests",
+        "Concurrent cycles do not resend in flight or hold disk locks while waiting for HTTP",
+        "HTTP 429 pauses the job persistently, including events added later",
+        "Retry-After HTTP dates are respected on HTTP 503",
+        "Retry-After edge cases retain minimum delays and durable event and job deadlines",
+        "An invalid publisher URL loaded outside the form retains the queue without constructing HTTP",
+        "A permanent failure does not prevent processing a healthy following event",
+        "Batch size bounds requests and later cycles process the remaining events",
+        "Interruption preserves the interrupt flag, leaves the event pending and releases the guard",
+        "Existing version-one files without retry metadata are recovered and published"
+      ]
+    },
+    {
+      "suite": "GamApiJobPropertyTest",
+      "observedExecuted": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "scenarioNamesFromSource": [
+        "Defaults are disabled with no environment-specific values",
+        "Disabling allows missing required values",
+        "Every field is required on save when enabled",
+        "Base URL accepts HTTP(S) API prefixes and rejects incompatible URLs",
+        "Credentials in URLs are rejected even when disabled",
+        "UI validation agrees with server validation and accepts absolute IRIs",
+        "Values are trimmed and compatible with the existing client and mapper",
+        "Project UUID is optional, normalized and validated independently from its IRI",
+        "Jenkins renders and binds the form and reloads settings from job XML"
+      ]
+    },
+    {
+      "suite": "GamApiPointsReaderTest",
+      "observedExecuted": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "scenarioNamesFromSource": [
+        "Successful reads use the same trimmed mbox as statement mapping",
+        "Disabled and absent configurations do not inspect the user or create a client",
+        "Missing property, empty and blank email are explicit nonnumeric states",
+        "An inferred Mailer fallback is not treated as a configured participant email",
+        "Unavailable service is cached briefly and is never presented as zero",
+        "An expired successful value is not displayed as a current value during an outage",
+        "Cache identity uses endpoint and mbox and changes when the profile email changes",
+        "Concurrent requests for the same actor share one remote call",
+        "Interrupted reads preserve cancellation without caching a success"
+      ]
+    },
+    {
+      "suite": "GamApiPointsUiTest",
+      "observedExecuted": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "scenarioNamesFromSource": [
+        "Page keeps local score 8, adds an asynchronous external column and escapes participant names",
+        "Disabled integration has the original columns and performs no remote request",
+        "Missing email and invalid remote responses have explicit nonnumeric states",
+        "Only participants can be queried and missing users are not created",
+        "Direct action access also enforces Job.READ before looking up external data",
+        "Project ranking is a separate asynchronous section without mailbox identifiers or local score changes",
+        "Ranking distinguishes missing configuration, disabled, empty, invalid and nonexistent projects"
+      ]
+    },
+    {
+      "suite": "GamApiRankingReaderTest",
+      "observedExecuted": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "scenarioNamesFromSource": [
+        "Disabled and missing project settings do not perform remote calls",
+        "Malformed identifiers loaded from XML do not perform remote calls",
+        "Available and genuinely empty rankings have distinct states",
+        "Cache is separated by API URL and project even when jobs use the same project IRI",
+        "Failure cache expires and stale success is not displayed during an outage",
+        "Interruptions preserve the thread cancellation flag"
+      ]
+    },
+    {
+      "suite": "XApiPendingEventStoreTest",
+      "observedExecuted": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "scenarioNamesFromSource": [
+        "Persists a complete mapper payload and stable IDs across fresh store instances",
+        "Retries return the original record without rewriting it",
+        "A completion cannot change payload and a statement cannot belong to two completions",
+        "Marking sent is persistent, idempotent and keeps the payload for deduplication",
+        "Public job constructor isolates identical completion IDs between jobs",
+        "Invalid JSON or invalid IDs are rejected without creating a file or exposing the payload",
+        "An initial disk failure throws and can be retried with the same identity",
+        "Failed atomic replacement preserves the previous snapshot and removes temporary files",
+        "A failed sent-status write never reports success or changes pending status",
+        "An exception after a committed write is recovered by retrying the same identity",
+        "Corrupt, truncated and incompatible snapshots fail closed without overwriting evidence",
+        "Duplicate identities and mismatched statement IDs in persisted data are rejected",
+        "Orphaned temporary files do not replace the last committed snapshot",
+        "Concurrent duplicate and distinct registrations across store instances lose no records",
+        "Concurrent re-registration and status changes cannot revert a sent record"
+      ]
+    },
+    {
+      "suite": "XApiStatementMapperTest",
+      "observedExecuted": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "scenarioNamesFromSource": [
+        "Produces the configured activities, Jenkins actor and completion JSON",
+        "Reconstructed events and changed mutable fields retain the completion UUID",
+        "Distinct completions of the same challenge receive different UUIDs",
+        "Missing mail property, empty and blank email are explicitly rejected",
+        "Trims configured Jenkins email",
+        "Unsupported types return null without requiring user data",
+        "Unsolved challenges are rejected",
+        "All configured activity identifiers must be absolute"
+      ]
+    }
+  ]
+}

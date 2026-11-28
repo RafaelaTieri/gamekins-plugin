@@ -1,0 +1,21 @@
+{
+  "http": 201,
+  "request": {
+    "name": "Gamekins Integration Test",
+    "description": "Insígnia de validação da integração entre Gamekins e GamAPI.",
+    "iri": "https://gamapi.dev/projects/gamekins-demo/badges/integration-test",
+    "projectId": "afdc60e3-c4ef-4c43-a471-e638d20eb5cc",
+    "ruleOperator": "ALL"
+  },
+  "response": {
+    "id": "62a7297a-1940-4a75-96cd-82684c36537d",
+    "name": "Gamekins Integration Test",
+    "description": "Insígnia de validação da integração entre Gamekins e GamAPI.",
+    "iri": "https://gamapi.dev/projects/gamekins-demo/badges/integration-test",
+    "imageUrl": null,
+    "projectId": "afdc60e3-c4ef-4c43-a471-e638d20eb5cc",
+    "ruleOperator": "ALL",
+    "active": true,
+    "rules": []
+  }
+}

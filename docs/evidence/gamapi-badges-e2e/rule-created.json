@@ -1,0 +1,15 @@
+{
+  "http": 201,
+  "request": {
+    "type": "CHALLENGE_COMPLETED",
+    "challengeId": "86aa1141-9593-429e-b7c9-f13b9aab4810"
+  },
+  "response": {
+    "id": "e935d9d9-a902-43cb-aea1-c85314fddfd9",
+    "badgeId": "62a7297a-1940-4a75-96cd-82684c36537d",
+    "type": "CHALLENGE_COMPLETED",
+    "requiredPoints": null,
+    "challengeId": "86aa1141-9593-429e-b7c9-f13b9aab4810",
+    "challengeIri": "https://gamapi.dev/challenges/method-coverage"
+  }
+}

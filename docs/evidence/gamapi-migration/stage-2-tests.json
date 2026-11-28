@@ -1,0 +1,238 @@
+﻿{
+    "verifiedAtUtc":  "2026-11-26T20:43:04.6123091Z",
+    "result":  "PASS",
+    "jvmSuites":  27,
+    "jvmTestCases":  362,
+    "jvmPassed":  360,
+    "jvmSkipped":  2,
+    "jvmFailures":  0,
+    "jvmErrors":  0,
+    "javaScriptPassed":  18,
+    "javaScriptFailures":  0,
+    "stage1NewScenariosPassed":  20,
+    "productionFilesCompared":  337,
+    "changedProductionFiles":  [
+                                   "src/main/kotlin/org/gamekins/FolderLeaderboardAction.kt",
+                                   "src/main/kotlin/org/gamekins/GameUserProperty.kt",
+                                   "src/main/kotlin/org/gamekins/LeaderboardAction.kt",
+                                   "src/main/kotlin/org/gamekins/gamapi/GamApiRankingReader.kt",
+                                   "src/main/resources/org/gamekins/FolderLeaderboardAction/index.jelly",
+                                   "src/main/resources/org/gamekins/GameUserProperty/index.jelly",
+                                   "src/main/resources/org/gamekins/LeaderboardAction/index.jelly",
+                                   "src/main/webapp/scripts/GamApiBadges.js",
+                                   "src/main/webapp/scripts/GamApiRanking.js",
+                                   "src/main/webapp/scripts/GameUserPropertyIndex.js"
+                               ],
+    "unchangedProductionFiles":  327,
+    "gameJobPropertyUnchanged":  true,
+    "liveJobConfigurationAndQueueUnchanged":  true,
+    "validationScope":  "JenkinsRule temporary homes, mock transport and ephemeral loopback test servers; no real service requests, builds or statement sends",
+    "reports":  [
+                    {
+                        "suite":  "org.gamekins.achievement.AchievementInitializerTest",
+                        "cases":  0,
+                        "failures":  0,
+                        "errors":  0,
+                        "skipped":  0
+                    },
+                    {
+                        "suite":  "org.gamekins.achievement.AchievementTest",
+                        "cases":  10,
+                        "failures":  0,
+                        "errors":  0,
+                        "skipped":  0
+                    },
+                    {
+                        "suite":  "org.gamekins.achievement.BadgeAchievementTest",
+                        "cases":  9,
+                        "failures":  0,
+                        "errors":  0,
+                        "skipped":  0
+                    },
+                    {
+                        "suite":  "org.gamekins.achievement.ProgressAchievementTest",
+                        "cases":  8,
+                        "failures":  0,
+                        "errors":  0,
+                        "skipped":  0
+                    },
+                    {
+                        "suite":  "org.gamekins.challenge.ChallengeFactoryTest",
+                        "cases":  8,
+                        "failures":  0,
+                        "errors":  0,
+                        "skipped":  1
+                    },
+                    {
+                        "suite":  "org.gamekins.challenge.MethodCoverageChallengeTest",
+                        "cases":  13,
+                        "failures":  0,
+                        "errors":  0,
+                        "skipped":  0
+                    },
+                    {
+                        "suite":  "org.gamekins.challenge.quest.QuestTest",
+                        "cases":  30,
+                        "failures":  0,
+                        "errors":  0,
+                        "skipped":  0
+                    },
+                    {
+                        "suite":  "org.gamekins.gamapi.GamApiBadgesReaderTest",
+                        "cases":  7,
+                        "failures":  0,
+                        "errors":  0,
+                        "skipped":  0
+                    },
+                    {
+                        "suite":  "org.gamekins.gamapi.GamApiBadgesUiTest",
+                        "cases":  7,
+                        "failures":  0,
+                        "errors":  0,
+                        "skipped":  0
+                    },
+                    {
+                        "suite":  "org.gamekins.gamapi.GamApiClientBadgesTest",
+                        "cases":  7,
+                        "failures":  0,
+                        "errors":  0,
+                        "skipped":  0
+                    },
+                    {
+                        "suite":  "org.gamekins.gamapi.GamApiClientRankingTest",
+                        "cases":  7,
+                        "failures":  0,
+                        "errors":  0,
+                        "skipped":  0
+                    },
+                    {
+                        "suite":  "org.gamekins.gamapi.GamApiEventPublisherTest",
+                        "cases":  19,
+                        "failures":  0,
+                        "errors":  0,
+                        "skipped":  0
+                    },
+                    {
+                        "suite":  "org.gamekins.gamapi.GamApiFolderUiTest",
+                        "cases":  3,
+                        "failures":  0,
+                        "errors":  0,
+                        "skipped":  0
+                    },
+                    {
+                        "suite":  "org.gamekins.gamapi.GamApiMigrationRecoveryTest",
+                        "cases":  6,
+                        "failures":  0,
+                        "errors":  0,
+                        "skipped":  0
+                    },
+                    {
+                        "suite":  "org.gamekins.gamapi.GamApiPointsUiTest",
+                        "cases":  8,
+                        "failures":  0,
+                        "errors":  0,
+                        "skipped":  0
+                    },
+                    {
+                        "suite":  "org.gamekins.gamapi.GamApiRankingReaderTest",
+                        "cases":  7,
+                        "failures":  0,
+                        "errors":  0,
+                        "skipped":  0
+                    },
+                    {
+                        "suite":  "org.gamekins.gamapi.XApiMigrationContractTest",
+                        "cases":  2,
+                        "failures":  0,
+                        "errors":  0,
+                        "skipped":  0
+                    },
+                    {
+                        "suite":  "org.gamekins.gamapi.XApiPendingEventStoreTest",
+                        "cases":  15,
+                        "failures":  0,
+                        "errors":  0,
+                        "skipped":  0
+                    },
+                    {
+                        "suite":  "org.gamekins.gamapi.XApiStatementMapperTest",
+                        "cases":  8,
+                        "failures":  0,
+                        "errors":  0,
+                        "skipped":  0
+                    },
+                    {
+                        "suite":  "org.gamekins.migration.LocalRewardCharacterizationTest",
+                        "cases":  12,
+                        "failures":  0,
+                        "errors":  0,
+                        "skipped":  0
+                    },
+                    {
+                        "suite":  "org.gamekins.questtask.QuestTaskFactoryTest",
+                        "cases":  2,
+                        "failures":  0,
+                        "errors":  0,
+                        "skipped":  1
+                    },
+                    {
+                        "suite":  "org.gamekins.questtask.SolveAchievementQuestTaskTest",
+                        "cases":  5,
+                        "failures":  0,
+                        "errors":  0,
+                        "skipped":  0
+                    },
+                    {
+                        "suite":  "org.gamekins.questtask.SolveChallengesQuestTaskTest",
+                        "cases":  13,
+                        "failures":  0,
+                        "errors":  0,
+                        "skipped":  0
+                    },
+                    {
+                        "suite":  "org.gamekins.questtask.SolveChallengesWithoutRejectionQuestTaskTest",
+                        "cases":  5,
+                        "failures":  0,
+                        "errors":  0,
+                        "skipped":  0
+                    },
+                    {
+                        "suite":  "org.gamekins.util.AchievementUtilTest",
+                        "cases":  101,
+                        "failures":  0,
+                        "errors":  0,
+                        "skipped":  0
+                    },
+                    {
+                        "suite":  "org.gamekins.util.ActionUtilTest",
+                        "cases":  26,
+                        "failures":  0,
+                        "errors":  0,
+                        "skipped":  0
+                    },
+                    {
+                        "suite":  "org.gamekins.util.PublisherUtilTest",
+                        "cases":  24,
+                        "failures":  0,
+                        "errors":  0,
+                        "skipped":  0
+                    }
+                ],
+    "preExistingDisabledScenarios":  [
+                                         "ChallengeFactoryTest: Inconsistent results needs to be checked",
+                                         "QuestTaskFactoryTest: Generate one QuestTask"
+                                     ],
+    "jvmCommand":  "mvn resources:resources \u0027kotlin:test-compile@test-compile\u0027 surefire:test \u0027-Dtest=LocalRewardCharacterizationTest,XApiMigrationContractTest,GamApiMigrationRecoveryTest,PublisherUtilTest,ChallengeFactoryTest,MethodCoverageChallengeTest,QuestTest,SolveAchievementQuestTaskTest,QuestTaskFactoryTest,SolveChallengesQuestTaskTest,SolveChallengesWithoutRejectionQuestTaskTest,AchievementTest,ProgressAchievementTest,BadgeAchievementTest,AchievementUtilTest,AchievementInitializerTest,XApiStatementMapperTest,XApiPendingEventStoreTest,GamApiEventPublisherTest,ActionUtilTest,GamApiPointsUiTest,GamApiBadgesUiTest,GamApiFolderUiTest,GamApiRankingReaderTest,GamApiBadgesReaderTest,GamApiClientRankingTest,GamApiClientBadgesTest\u0027 \u0027-Djacoco.skip=true\u0027",
+    "javaScriptCommand":  "node --test src/test/js/gamapi-points.test.cjs src/test/js/gamapi-ranking.test.cjs src/test/js/gamapi-badges.test.cjs src/test/js/gamapi-profile-navigation.test.cjs",
+    "countingMethod":  "Actual testcase XML nodes; Maven aggregate omits pre-existing FeatureSpec skips",
+    "modifiedTestFiles":  [
+                              "src/test/kotlin/org/gamekins/gamapi/GamApiPointsUiTest.kt",
+                              "src/test/kotlin/org/gamekins/gamapi/GamApiBadgesUiTest.kt",
+                              "src/test/kotlin/org/gamekins/gamapi/GamApiRankingReaderTest.kt",
+                              "src/test/kotlin/org/gamekins/gamapi/GamApiFolderUiTest.kt",
+                              "src/test/js/gamapi-ranking.test.cjs",
+                              "src/test/js/gamapi-badges.test.cjs",
+                              "src/test/js/gamapi-profile-navigation.test.cjs"
+                          ],
+    "totalPassed":  378
+}

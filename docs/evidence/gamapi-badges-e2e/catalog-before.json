@@ -1,0 +1,16 @@
+{
+  "registration": {
+    "projectId": "afdc60e3-c4ef-4c43-a471-e638d20eb5cc",
+    "projectIri": "https://gamapi.dev/projects/gamekins-demo",
+    "projectActive": true,
+    "applicationId": "1e7e1499-ff5a-4551-8462-b9b975821122",
+    "applicationIri": "https://gamapi.dev/applications/gamekins",
+    "applicationActive": true,
+    "challengeId": "86aa1141-9593-429e-b7c9-f13b9aab4810",
+    "challengeIri": "https://gamapi.dev/challenges/method-coverage",
+    "challengeActive": true,
+    "points": 2
+  },
+  "badges": [],
+  "rules": []
+}

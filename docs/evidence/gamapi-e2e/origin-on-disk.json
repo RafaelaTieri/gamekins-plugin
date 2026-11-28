@@ -1,0 +1,14 @@
+{
+    "originPersistedInUserConfig":  true,
+    "originCount":  1,
+    "completionId":  "f7541978-8743-4adb-8ae9-9cfe95200915",
+    "statementId":  "78c32cf5-f8e9-394d-97aa-4f9bed3ae1c0",
+    "queueStatus":  "SENT",
+    "payloadIdenticalBetweenOriginAndQueue":  true,
+    "applicationAndProject":  [
+                                  "https://gamapi.dev/applications/gamekins",
+                                  "https://gamapi.dev/projects/gamekins-demo"
+                              ],
+    "challengeIri":  "https://gamapi.dev/challenges/method-coverage",
+    "completionTimestamp":  "2026-11-19T23:47:00.399Z"
+}

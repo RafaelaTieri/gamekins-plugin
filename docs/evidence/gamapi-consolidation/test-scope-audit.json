@@ -1,0 +1,73 @@
+{
+  "reviewedAt": "2026-11-24T15:53:15.541Z",
+  "category": "documentation audit of existing execution logs; no tests rerun",
+  "earlier": {
+    "originalTemporaryLog": "target/gamapi-badges-tests.log",
+    "command": "mvn -Dtest=GamApiClientBadgesTest,GamApiBadgesReaderTest,GamApiBadgesUiTest,GamApiClientRankingTest,GamApiRankingReaderTest,GamApiClientPointsTest,GamApiPointsReaderTest,GamApiPointsUiTest,GamApiJobPropertyTest,GamApiEventPublisherTest,XApiStatementMapperTest,ActionUtilTest,AchievementTest,BadgeAchievementTest,ProgressAchievementTest,AchievementUtilTest -Djacoco.skip=true test",
+    "executed": 239,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": [
+      "org.gamekins.achievement.AchievementTest",
+      "org.gamekins.achievement.BadgeAchievementTest",
+      "org.gamekins.achievement.ProgressAchievementTest",
+      "org.gamekins.gamapi.GamApiBadgesReaderTest",
+      "org.gamekins.gamapi.GamApiBadgesUiTest",
+      "org.gamekins.gamapi.GamApiClientBadgesTest",
+      "org.gamekins.gamapi.GamApiClientPointsTest",
+      "org.gamekins.gamapi.GamApiClientRankingTest",
+      "org.gamekins.gamapi.GamApiEventPublisherTest",
+      "org.gamekins.gamapi.GamApiJobPropertyTest",
+      "org.gamekins.gamapi.GamApiPointsReaderTest",
+      "org.gamekins.gamapi.GamApiPointsUiTest",
+      "org.gamekins.gamapi.GamApiRankingReaderTest",
+      "org.gamekins.gamapi.XApiStatementMapperTest",
+      "org.gamekins.util.AchievementUtilTest",
+      "org.gamekins.util.ActionUtilTest"
+    ],
+    "finishedAt": "2026-11-23T23:15:46-03:00"
+  },
+  "resilience": {
+    "originalTemporaryLog": "target/gamapi-resilience-tests.log",
+    "command": "mvn -Dtest=GamApi*Test,XApi*Test,PublisherUtilTest,EventHandlerTest,MethodCoverageChallengeTest,ActionUtilTest -Djacoco.skip=true test",
+    "executed": 189,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": [
+      "org.gamekins.challenge.MethodCoverageChallengeTest",
+      "org.gamekins.event.EventHandlerTest",
+      "org.gamekins.gamapi.GamApiBadgesReaderTest",
+      "org.gamekins.gamapi.GamApiBadgesUiTest",
+      "org.gamekins.gamapi.GamApiClientBadgesTest",
+      "org.gamekins.gamapi.GamApiClientPointsTest",
+      "org.gamekins.gamapi.GamApiClientRankingTest",
+      "org.gamekins.gamapi.GamApiCompletionRecorderTest",
+      "org.gamekins.gamapi.GamApiEventPublisherTest",
+      "org.gamekins.gamapi.GamApiJobPropertyTest",
+      "org.gamekins.gamapi.GamApiPointsReaderTest",
+      "org.gamekins.gamapi.GamApiPointsUiTest",
+      "org.gamekins.gamapi.GamApiRankingReaderTest",
+      "org.gamekins.gamapi.XApiPendingEventStoreTest",
+      "org.gamekins.gamapi.XApiStatementMapperTest",
+      "org.gamekins.util.ActionUtilTest",
+      "org.gamekins.util.PublisherUtilTest"
+    ],
+    "finishedAt": "2026-11-24T00:13:24-03:00"
+  },
+  "onlyInEarlier": [
+    "org.gamekins.achievement.AchievementTest",
+    "org.gamekins.achievement.BadgeAchievementTest",
+    "org.gamekins.achievement.ProgressAchievementTest",
+    "org.gamekins.util.AchievementUtilTest"
+  ],
+  "onlyInResilience": [
+    "org.gamekins.challenge.MethodCoverageChallengeTest",
+    "org.gamekins.event.EventHandlerTest",
+    "org.gamekins.gamapi.GamApiCompletionRecorderTest",
+    "org.gamekins.gamapi.XApiPendingEventStoreTest",
+    "org.gamekins.util.PublisherUtilTest"
+  ],
+  "interpretation": "Different, non-nested test selections. Totals alone do not establish a regression."
+}

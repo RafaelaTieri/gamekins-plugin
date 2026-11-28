@@ -1,0 +1,13 @@
+{
+    "verifiedAt":  "2026-11-24T03:19:08.5961779Z",
+    "priorBadgeE2EFilesVerified":  19,
+    "priorBadgeE2EHashesUnchanged":  true,
+    "protectedGameJobPropertySha256":  "335ED1717701AC83973E6D52787E198CB9847C88EAD565E71A731F41680E313F",
+    "liveQueueUnchanged":  true,
+    "liveSourceUnchanged":  true,
+    "liveScoreUnchanged":  true,
+    "liveAchievementsUnchanged":  true,
+    "realControllerRestarted":  false,
+    "realGamApiStopped":  false,
+    "realStatementPosts":  0
+}

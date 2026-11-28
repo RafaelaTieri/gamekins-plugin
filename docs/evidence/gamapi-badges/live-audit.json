@@ -1,0 +1,21 @@
+{
+    "verifiedAt":  "2026-11-24T02:19:49.596522700Z",
+    "gamApiHttp":  200,
+    "profileHtmlHttp":  200,
+    "profileEndpointHttp":  200,
+    "state":  "EMPTY",
+    "totalBadges":  0,
+    "scopedBadges":  0,
+    "metadataMatches":  true,
+    "mailboxOmitted":  true,
+    "originalSectionsPresent":  true,
+    "javascriptResourcesHttp":  200,
+    "localPoints":  8,
+    "originalAchievements":  12,
+    "localPointsUnchanged":  true,
+    "originalAchievementsUnchanged":  true,
+    "sourceCountUnchanged":  true,
+    "queueHashUnchanged":  true,
+    "artificialAwardsCreated":  false,
+    "visualBrowserInspection":  false
+}

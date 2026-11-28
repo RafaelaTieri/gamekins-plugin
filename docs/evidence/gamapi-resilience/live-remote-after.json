@@ -1,0 +1,36 @@
+{
+  "verifiedAt": "2026-11-24T03:13:47.193Z",
+  "category": "real services; GET and SQL READ ONLY only",
+  "points": 4,
+  "earnedBadges": 1,
+  "grants": [
+    {
+      "statementId": "cd3c000e-9e1c-5013-a774-ddbbc23e3978",
+      "badgeIri": "https://gamapi.dev/projects/gamekins-demo/badges/integration-test",
+      "triggerStatementId": "78c32cf5-f8e9-394d-97aa-4f9bed3ae1c0"
+    }
+  ],
+  "ranking": [
+    {
+      "position": 1,
+      "points": 4,
+      "isTargetParticipant": true
+    }
+  ],
+  "badgeAndRule": [
+    {
+      "id": "62a7297a-1940-4a75-96cd-82684c36537d",
+      "iri": "https://gamapi.dev/projects/gamekins-demo/badges/integration-test",
+      "active": true,
+      "projectId": "afdc60e3-c4ef-4c43-a471-e638d20eb5cc",
+      "ruleOperator": "ALL",
+      "ruleId": "e935d9d9-a902-43cb-aea1-c85314fddfd9",
+      "type": "CHALLENGE_COMPLETED",
+      "challengeId": "86aa1141-9593-429e-b7c9-f13b9aab4810",
+      "requiredPoints": null
+    }
+  ],
+  "queueSha256": "1fb05415af4c8205be0b6361d79c78758f0893ade85cd99d556c041540a6534d",
+  "queueStatus": "SENT",
+  "remoteMutationRequests": 0
+}

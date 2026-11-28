@@ -1,0 +1,36 @@
+{
+  "registration": {
+    "projectId": "afdc60e3-c4ef-4c43-a471-e638d20eb5cc",
+    "projectIri": "https://gamapi.dev/projects/gamekins-demo",
+    "projectActive": true,
+    "applicationId": "1e7e1499-ff5a-4551-8462-b9b975821122",
+    "applicationIri": "https://gamapi.dev/applications/gamekins",
+    "applicationActive": true,
+    "challengeId": "86aa1141-9593-429e-b7c9-f13b9aab4810",
+    "challengeIri": "https://gamapi.dev/challenges/method-coverage",
+    "challengeActive": true,
+    "points": 2
+  },
+  "badges": [
+    {
+      "id": "62a7297a-1940-4a75-96cd-82684c36537d",
+      "name": "Gamekins Integration Test",
+      "description": "Insígnia de validação da integração entre Gamekins e GamAPI.",
+      "iri": "https://gamapi.dev/projects/gamekins-demo/badges/integration-test",
+      "active": true,
+      "ruleOperator": "ALL",
+      "projectId": "afdc60e3-c4ef-4c43-a471-e638d20eb5cc",
+      "imageUrl": null
+    }
+  ],
+  "rules": [
+    {
+      "id": "e935d9d9-a902-43cb-aea1-c85314fddfd9",
+      "badgeId": "62a7297a-1940-4a75-96cd-82684c36537d",
+      "type": "CHALLENGE_COMPLETED",
+      "requiredPoints": null,
+      "challengeId": "86aa1141-9593-429e-b7c9-f13b9aab4810",
+      "challengeIri": "https://gamapi.dev/challenges/method-coverage"
+    }
+  ]
+}

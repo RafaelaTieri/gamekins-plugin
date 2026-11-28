@@ -1,0 +1,54 @@
+{
+    "before":  {
+                   "method":  "add",
+                   "descriptor":  "(II)I",
+                   "counters":  [
+                                    {
+                                        "missed":  4,
+                                        "covered":  0,
+                                        "type":  "INSTRUCTION"
+                                    },
+                                    {
+                                        "missed":  1,
+                                        "covered":  0,
+                                        "type":  "LINE"
+                                    },
+                                    {
+                                        "missed":  1,
+                                        "covered":  0,
+                                        "type":  "COMPLEXITY"
+                                    },
+                                    {
+                                        "missed":  1,
+                                        "covered":  0,
+                                        "type":  "METHOD"
+                                    }
+                                ]
+               },
+    "after":  {
+                  "method":  "add",
+                  "descriptor":  "(II)I",
+                  "counters":  [
+                                   {
+                                       "missed":  0,
+                                       "covered":  4,
+                                       "type":  "INSTRUCTION"
+                                   },
+                                   {
+                                       "missed":  0,
+                                       "covered":  1,
+                                       "type":  "LINE"
+                                   },
+                                   {
+                                       "missed":  0,
+                                       "covered":  1,
+                                       "type":  "COMPLEXITY"
+                                   },
+                                   {
+                                       "missed":  0,
+                                       "covered":  1,
+                                       "type":  "METHOD"
+                                   }
+                               ]
+              }
+}

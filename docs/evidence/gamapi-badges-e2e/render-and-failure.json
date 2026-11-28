@@ -1,0 +1,22 @@
+{
+  "verifiedAt": "2026-11-24T02:31:49.089Z",
+  "source": "JavaScript served by real Jenkins; actual granted badge from profile endpoint",
+  "rendererEnvironment": "Node VM with DOM simulation, not a visual browser",
+  "htmlHttp": 200,
+  "endpointHttp": 200,
+  "scriptHttp": 200,
+  "scriptSha256": "9b275a411407e34662e06a32e7785721fa0ae0539b7a941666438dba0338c28b",
+  "state": "AVAILABLE",
+  "renderedBadgeCount": 1,
+  "name": "Gamekins Integration Test",
+  "description": "Insígnia de validação da integração entre Gamekins e GamAPI.",
+  "metadataMatches": true,
+  "externalImagesLoaded": false,
+  "simulatedNetworkFailure": {
+    "state": "UNAVAILABLE",
+    "text": "GamAPI badges unavailable",
+    "renderedBadgeCount": 0
+  },
+  "realGamApiStopped": false,
+  "visualBrowserInspection": false
+}

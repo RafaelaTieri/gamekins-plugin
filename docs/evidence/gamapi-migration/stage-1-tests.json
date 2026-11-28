@@ -1,0 +1,159 @@
+﻿{
+    "verifiedAtUtc":  "2026-11-26T20:09:25.6416583Z",
+    "scope":  "Local automated tests only; no real service requests or scheduled Jenkins builds",
+    "result":  "PASS",
+    "suites":  19,
+    "testCases":  290,
+    "passed":  288,
+    "skipped":  2,
+    "failures":  0,
+    "errors":  0,
+    "newScenarios":  20,
+    "productionFilesChecked":  337,
+    "productionUnchanged":  true,
+    "liveJobConfigurationAndQueueUnchanged":  true,
+    "gameJobPropertySha256":  "335ED1717701AC83973E6D52787E198CB9847C88EAD565E71A731F41680E313F",
+    "reports":  {
+                    "value":  [
+                                  {
+                                      "suite":  "org.gamekins.achievement.AchievementInitializerTest",
+                                      "cases":  0,
+                                      "failures":  0,
+                                      "errors":  0,
+                                      "skipped":  0
+                                  },
+                                  {
+                                      "suite":  "org.gamekins.achievement.AchievementTest",
+                                      "cases":  10,
+                                      "failures":  0,
+                                      "errors":  0,
+                                      "skipped":  0
+                                  },
+                                  {
+                                      "suite":  "org.gamekins.achievement.BadgeAchievementTest",
+                                      "cases":  9,
+                                      "failures":  0,
+                                      "errors":  0,
+                                      "skipped":  0
+                                  },
+                                  {
+                                      "suite":  "org.gamekins.achievement.ProgressAchievementTest",
+                                      "cases":  8,
+                                      "failures":  0,
+                                      "errors":  0,
+                                      "skipped":  0
+                                  },
+                                  {
+                                      "suite":  "org.gamekins.challenge.ChallengeFactoryTest",
+                                      "cases":  8,
+                                      "failures":  0,
+                                      "errors":  0,
+                                      "skipped":  1
+                                  },
+                                  {
+                                      "suite":  "org.gamekins.challenge.MethodCoverageChallengeTest",
+                                      "cases":  13,
+                                      "failures":  0,
+                                      "errors":  0,
+                                      "skipped":  0
+                                  },
+                                  {
+                                      "suite":  "org.gamekins.challenge.quest.QuestTest",
+                                      "cases":  30,
+                                      "failures":  0,
+                                      "errors":  0,
+                                      "skipped":  0
+                                  },
+                                  {
+                                      "suite":  "org.gamekins.gamapi.GamApiEventPublisherTest",
+                                      "cases":  19,
+                                      "failures":  0,
+                                      "errors":  0,
+                                      "skipped":  0
+                                  },
+                                  {
+                                      "suite":  "org.gamekins.gamapi.GamApiMigrationRecoveryTest",
+                                      "cases":  6,
+                                      "failures":  0,
+                                      "errors":  0,
+                                      "skipped":  0
+                                  },
+                                  {
+                                      "suite":  "org.gamekins.gamapi.XApiMigrationContractTest",
+                                      "cases":  2,
+                                      "failures":  0,
+                                      "errors":  0,
+                                      "skipped":  0
+                                  },
+                                  {
+                                      "suite":  "org.gamekins.gamapi.XApiPendingEventStoreTest",
+                                      "cases":  15,
+                                      "failures":  0,
+                                      "errors":  0,
+                                      "skipped":  0
+                                  },
+                                  {
+                                      "suite":  "org.gamekins.gamapi.XApiStatementMapperTest",
+                                      "cases":  8,
+                                      "failures":  0,
+                                      "errors":  0,
+                                      "skipped":  0
+                                  },
+                                  {
+                                      "suite":  "org.gamekins.migration.LocalRewardCharacterizationTest",
+                                      "cases":  12,
+                                      "failures":  0,
+                                      "errors":  0,
+                                      "skipped":  0
+                                  },
+                                  {
+                                      "suite":  "org.gamekins.questtask.QuestTaskFactoryTest",
+                                      "cases":  2,
+                                      "failures":  0,
+                                      "errors":  0,
+                                      "skipped":  1
+                                  },
+                                  {
+                                      "suite":  "org.gamekins.questtask.SolveAchievementQuestTaskTest",
+                                      "cases":  5,
+                                      "failures":  0,
+                                      "errors":  0,
+                                      "skipped":  0
+                                  },
+                                  {
+                                      "suite":  "org.gamekins.questtask.SolveChallengesQuestTaskTest",
+                                      "cases":  13,
+                                      "failures":  0,
+                                      "errors":  0,
+                                      "skipped":  0
+                                  },
+                                  {
+                                      "suite":  "org.gamekins.questtask.SolveChallengesWithoutRejectionQuestTaskTest",
+                                      "cases":  5,
+                                      "failures":  0,
+                                      "errors":  0,
+                                      "skipped":  0
+                                  },
+                                  {
+                                      "suite":  "org.gamekins.util.AchievementUtilTest",
+                                      "cases":  101,
+                                      "failures":  0,
+                                      "errors":  0,
+                                      "skipped":  0
+                                  },
+                                  {
+                                      "suite":  "org.gamekins.util.PublisherUtilTest",
+                                      "cases":  24,
+                                      "failures":  0,
+                                      "errors":  0,
+                                      "skipped":  0
+                                  }
+                              ],
+                    "Count":  19
+                },
+    "preExistingDisabledScenarios":  [
+                                         "ChallengeFactoryTest: Inconsistent results needs to be checked",
+                                         "QuestTaskFactoryTest: Generate one QuestTask"
+                                     ],
+    "note":  "Counts audited from testcase XML nodes; FeatureSpec container assertions do not create separate testcase nodes. The Maven aggregate omits the two pre-existing disabled cases."
+}

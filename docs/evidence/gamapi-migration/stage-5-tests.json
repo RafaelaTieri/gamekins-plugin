@@ -1,0 +1,511 @@
+{
+  "verifiedAtUtc": "2026-11-27T16:18:05.646188+00:00",
+  "result": "PASS",
+  "validationScope": "53 selected JVM suites; temporary JenkinsRule homes, real challenge verifiers over simulated JaCoCo/JUnit/Git/PIT observations, and simulated transports only. No real builds, services or statements.",
+  "jvmSuites": 53,
+  "jvmTestCases": 648,
+  "jvmPassed": 646,
+  "jvmSkipped": 2,
+  "jvmFailures": 0,
+  "jvmErrors": 0,
+  "javaScriptPassed": 18,
+  "javaScriptFailures": 0,
+  "stage5NewScenariosPassed": 50,
+  "supportedTypes": [
+    "MethodCoverageChallenge (v1 unchanged)",
+    "ClassCoverageChallenge",
+    "LineCoverageChallenge",
+    "BranchCoverageChallenge",
+    "TestChallenge",
+    "BuildChallenge",
+    "MutationChallenge"
+  ],
+  "excludedTypes": {
+    "DummyChallenge": "Placeholder, never rewarded",
+    "SmellChallenge": "Analyzer API returns only issue list, losing a successful-analysis signal; empty list can accompany errors. Original local verifier retained, no xAPI origin exported."
+  },
+  "methodV1FixtureSha256": "6224143FC9A0A2A547BABF11B4E4A378261C0EBBE66F949ADC7A51A7FA4C556D",
+  "methodV1FixtureUnchanged": true,
+  "methodV1XmlCompatibility": true,
+  "outboxFormatVersion": 1,
+  "newTypeIdentityNamespace": "org.gamekins.gamapi:challenge-completed:v2:${completionId}",
+  "methodIdentityNamespace": "org.gamekins.gamapi:challenge-completed:v1:${completionId}",
+  "productionFilesCompared": 337,
+  "changedExistingProductionFiles": [
+    "src/main/kotlin/org/gamekins/GameUserProperty.kt",
+    "src/main/kotlin/org/gamekins/gamapi/GamApiCompletionRecorder.kt",
+    "src/main/kotlin/org/gamekins/gamapi/GamApiCompletionSource.kt",
+    "src/main/kotlin/org/gamekins/gamapi/GamApiJobProperty.kt",
+    "src/main/kotlin/org/gamekins/gamapi/GamApiJobPropertyDescriptor.kt",
+    "src/main/kotlin/org/gamekins/gamapi/XApiStatementMapper.kt",
+    "src/main/resources/org/gamekins/gamapi/GamApiJobProperty/config.jelly"
+  ],
+  "unchangedExistingProductionFiles": 330,
+  "newProductionFiles": [
+    "src/main/kotlin/org/gamekins/gamapi/GamApiChallengeType.kt",
+    "src/main/kotlin/org/gamekins/gamapi/GamApiCompletionSnapshot.kt"
+  ],
+  "filesCreated": [
+    "src/main/kotlin/org/gamekins/gamapi/GamApiChallengeType.kt",
+    "src/main/kotlin/org/gamekins/gamapi/GamApiCompletionSnapshot.kt",
+    "src/test/kotlin/org/gamekins/gamapi/GamApiClassCompletionTest.kt",
+    "src/test/kotlin/org/gamekins/gamapi/GamApiAdditionalTypesTest.kt",
+    "src/test/kotlin/org/gamekins/gamapi/GamApiChallengeConfigurationTest.kt",
+    "src/test/kotlin/org/gamekins/gamapi/GamApiSourceCompatibilityTest.kt",
+    "src/test/kotlin/org/gamekins/gamapi/GamApiSmellBoundaryTest.kt",
+    "src/test/resources/gamapi/completion-source-method-v1.xml",
+    "docs/evidence/gamapi-migration/stage-5-tests.json"
+  ],
+  "filesModifiedInThisStage": [
+    "src/main/kotlin/org/gamekins/GameUserProperty.kt",
+    "src/main/kotlin/org/gamekins/gamapi/GamApiCompletionRecorder.kt",
+    "src/main/kotlin/org/gamekins/gamapi/GamApiCompletionSource.kt",
+    "src/main/kotlin/org/gamekins/gamapi/GamApiJobProperty.kt",
+    "src/main/kotlin/org/gamekins/gamapi/GamApiJobPropertyDescriptor.kt",
+    "src/main/kotlin/org/gamekins/gamapi/XApiStatementMapper.kt",
+    "src/main/resources/org/gamekins/gamapi/GamApiJobProperty/config.jelly",
+    "src/test/kotlin/org/gamekins/util/PublisherUtilTest.kt",
+    "src/test/kotlin/org/gamekins/migration/LocalRewardsRetirementTest.kt",
+    "docs/gamapi-reward-migration.md",
+    "docs/gamapi-outbox.md"
+  ],
+  "gameJobPropertyUnchanged": true,
+  "challengeModelsFactoriesAndPublisherUtilUnchanged": true,
+  "clientStorePublisherAndPeriodicWorkerUnchanged": true,
+  "rewardUiResourcesUnchanged": true,
+  "liveProtectedFilesCompared": 4,
+  "liveUserXmlJobConfigurationAndQueueUnchanged": true,
+  "gamapiRepositoryUnchanged": true,
+  "notRun": "GamApiCompletionRecorderTest: contains a scheduled JenkinsRule build and fixtures using a real-service URL; compiler-checked, not executed. New safe suites cover persistence, recovery, concurrent capture and retries.",
+  "reports": [
+    {
+      "suite": "org.gamekins.achievement.AchievementInitializerTest",
+      "cases": 0,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.achievement.AchievementTest",
+      "cases": 10,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.achievement.BadgeAchievementTest",
+      "cases": 9,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.achievement.ProgressAchievementTest",
+      "cases": 8,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.challenge.BranchCoverageChallengeTest",
+      "cases": 22,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.challenge.BuildChallengeTest",
+      "cases": 5,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.challenge.ChallengeFactoryTest",
+      "cases": 8,
+      "skipped": 1,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.challenge.ClassCoverageChallengeTest",
+      "cases": 11,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.challenge.DummyChallengeTest",
+      "cases": 11,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.challenge.LineCoverageChallengeTest",
+      "cases": 19,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.challenge.MethodCoverageChallengeTest",
+      "cases": 13,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.challenge.MutationChallengeTest",
+      "cases": 32,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.challenge.SmellChallengeTest",
+      "cases": 40,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.challenge.TestChallengeTest",
+      "cases": 9,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.challenge.quest.QuestTest",
+      "cases": 30,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.event.EventHandlerTest",
+      "cases": 8,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.gamapi.GamApiAdditionalTypesTest",
+      "cases": 30,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.gamapi.GamApiBadgesReaderTest",
+      "cases": 7,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.gamapi.GamApiBadgesUiTest",
+      "cases": 7,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.gamapi.GamApiChallengeConfigurationTest",
+      "cases": 4,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.gamapi.GamApiClassCompletionTest",
+      "cases": 11,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.gamapi.GamApiClientBadgesTest",
+      "cases": 7,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.gamapi.GamApiClientPointsTest",
+      "cases": 5,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.gamapi.GamApiClientRankingTest",
+      "cases": 7,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.gamapi.GamApiEventPublisherTest",
+      "cases": 19,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.gamapi.GamApiFolderUiTest",
+      "cases": 3,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.gamapi.GamApiJobPropertyTest",
+      "cases": 9,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.gamapi.GamApiMigrationRecoveryTest",
+      "cases": 6,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.gamapi.GamApiPointsReaderTest",
+      "cases": 9,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.gamapi.GamApiPointsUiTest",
+      "cases": 8,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.gamapi.GamApiRankingReaderTest",
+      "cases": 7,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.gamapi.GamApiSmellBoundaryTest",
+      "cases": 2,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.gamapi.GamApiSourceCompatibilityTest",
+      "cases": 3,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.gamapi.XApiMigrationContractTest",
+      "cases": 2,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.gamapi.XApiPendingEventStoreTest",
+      "cases": 15,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.gamapi.XApiStatementMapperTest",
+      "cases": 8,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.migration.LegacyAchievementQuestPersistenceTest",
+      "cases": 5,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.migration.LocalRewardCharacterizationTest",
+      "cases": 12,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.migration.LocalRewardsRetirementTest",
+      "cases": 8,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.migration.QuestTaskGenerationPolicyTest",
+      "cases": 6,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.questtask.AddMoreTestsQuestTaskTest",
+      "cases": 7,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.questtask.CoverMoreBranchesQuestTaskTest",
+      "cases": 5,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.questtask.CoverMoreLinesQuestTaskTest",
+      "cases": 5,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.questtask.QuestTaskFactoryTest",
+      "cases": 2,
+      "skipped": 1,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.questtask.QuestTaskTest",
+      "cases": 12,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.questtask.ReceiveChallengeQuestTaskTest",
+      "cases": 4,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.questtask.SendChallengeQuestTaskTest",
+      "cases": 4,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.questtask.SolveAchievementQuestTaskTest",
+      "cases": 5,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.questtask.SolveChallengesQuestTaskTest",
+      "cases": 13,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.questtask.SolveChallengesWithoutRejectionQuestTaskTest",
+      "cases": 5,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.util.AchievementUtilTest",
+      "cases": 101,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.util.ActionUtilTest",
+      "cases": 26,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "org.gamekins.util.PublisherUtilTest",
+      "cases": 24,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    }
+  ],
+  "commands": [
+    {
+      "command": "mvn -DskipTests compile",
+      "result": "PASS",
+      "log": "target/gamapi-stage5-compile.log"
+    },
+    {
+      "command": "mvn '-Dtest=LocalRewardCharacterizationTest,LocalRewardsRetirementTest,XApiMigrationContractTest,GamApiMigrationRecoveryTest,PublisherUtilTest,ChallengeFactoryTest,MethodCoverageChallengeTest,ClassCoverageChallengeTest,LineCoverageChallengeTest,BranchCoverageChallengeTest,TestChallengeTest,BuildChallengeTest,MutationChallengeTest,SmellChallengeTest,DummyChallengeTest,QuestTest,SolveAchievementQuestTaskTest,QuestTaskFactoryTest,SolveChallengesQuestTaskTest,SolveChallengesWithoutRejectionQuestTaskTest,AchievementTest,ProgressAchievementTest,BadgeAchievementTest,AchievementUtilTest,AchievementInitializerTest,XApiStatementMapperTest,XApiPendingEventStoreTest,GamApiEventPublisherTest,EventHandlerTest,ActionUtilTest,GamApiPointsUiTest,GamApiBadgesUiTest,GamApiFolderUiTest,GamApiRankingReaderTest,GamApiBadgesReaderTest,GamApiClientRankingTest,GamApiClientBadgesTest,QuestTaskGenerationPolicyTest,LegacyAchievementQuestPersistenceTest,AddMoreTestsQuestTaskTest,CoverMoreBranchesQuestTaskTest,CoverMoreLinesQuestTaskTest,SendChallengeQuestTaskTest,ReceiveChallengeQuestTaskTest,QuestTaskTest,GamApiJobPropertyTest,GamApiClientPointsTest,GamApiPointsReaderTest,GamApiClassCompletionTest,GamApiAdditionalTypesTest,GamApiChallengeConfigurationTest,GamApiSourceCompatibilityTest,GamApiSmellBoundaryTest' '-Djacoco.skip=true' test",
+      "result": "PASS",
+      "log": "target/gamapi-stage5-regression-tests.log"
+    },
+    {
+      "command": "node --test src/test/js/gamapi-points.test.cjs src/test/js/gamapi-ranking.test.cjs src/test/js/gamapi-badges.test.cjs src/test/js/gamapi-profile-navigation.test.cjs",
+      "result": "PASS",
+      "log": "target/gamapi-stage5-js-tests.log"
+    }
+  ],
+  "incrementalValidation": [
+    {
+      "type": "ClassCoverageChallenge",
+      "result": "PASS",
+      "log": "target/gamapi-stage5-class-recheck.log"
+    },
+    {
+      "type": "LineCoverageChallenge",
+      "result": "PASS",
+      "log": "target/gamapi-stage5-line-recheck.log"
+    },
+    {
+      "type": "BranchCoverageChallenge",
+      "result": "PASS",
+      "log": "target/gamapi-stage5-branch-tests.log"
+    },
+    {
+      "type": "TestChallenge",
+      "result": "PASS",
+      "log": "target/gamapi-stage5-test-challenge-tests.log"
+    },
+    {
+      "type": "BuildChallenge",
+      "result": "PASS",
+      "log": "target/gamapi-stage5-build-challenge-tests.log"
+    },
+    {
+      "type": "MutationChallenge",
+      "result": "PASS",
+      "log": "target/gamapi-stage5-mutation-tests.log"
+    },
+    {
+      "type": "Smell exclusion and compatibility",
+      "result": "PASS",
+      "log": "target/gamapi-stage5-boundary-tests.log"
+    }
+  ],
+  "initialFixtureCorrections": [
+    "Class fixture attempted to mock a non-static Kotlin overload with mockkStatic; corrected to exercise that overload against real temporary files.",
+    "Line fixture needed the existing gumTree.JavaParser import and org.gamekins.util.Pair; corrected before successful validation."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "scope": "Persisted XML in the previously used local Jenkins home work/users; unsaved in-memory state not inspected",
+  "readOnly": true,
+  "userFilesRead": 2,
+  "parseFailures": 0,
+  "unresolvedReferences": 0,
+  "complete": true,
+  "projects": {
+    "gamekins-demo": {
+      "active": 0,
+      "completed": 0
+    }
+  },
+  "activeTotal": 0,
+  "completedTotal": 0
+}

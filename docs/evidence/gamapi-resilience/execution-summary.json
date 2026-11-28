@@ -1,0 +1,29 @@
+{
+  "verifiedAt": "2026-11-24T03:14:39.457Z",
+  "compile": "BUILD SUCCESS",
+  "jvm": {
+    "executed": 189,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "javascript": {
+    "executed": 13,
+    "passed": 13,
+    "failed": 0
+  },
+  "jacocoSkipped": true,
+  "sourceChanges": "tests and documentation only",
+  "compileCommand": "mvn -DskipTests compile",
+  "jvmCommand": "mvn -Dtest=GamApi*Test,XApi*Test,PublisherUtilTest,EventHandlerTest,MethodCoverageChallengeTest,ActionUtilTest -Djacoco.skip=true test",
+  "javascriptCommand": "node --test src/test/js/gamapi-points.test.cjs src/test/js/gamapi-ranking.test.cjs src/test/js/gamapi-badges.test.cjs",
+  "historicalRealTiming": {
+    "source": "prior Gamekins automatic E2E; not remeasured during fault experiments",
+    "samples": 1,
+    "conclusionTimestamp": "2026-11-19T23:47:00.399Z",
+    "httpStart": "2026-11-19T23:47:46.892Z",
+    "http201": "2026-11-19T23:47:47.892Z",
+    "conclusionToHttpStartMillis": 46493,
+    "conclusionToHttp201Millis": 47493
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "verifiedAt": "2026-11-24T01:25:27.673Z",
+  "projectId": "afdc60e3-c4ef-4c43-a471-e638d20eb5cc",
+  "directGamApiHttp": 200,
+  "jenkinsHtmlHttp": 200,
+  "jenkinsRankingHttp": 200,
+  "state": "AVAILABLE",
+  "participantsAndScoresMatch": true,
+  "entryCount": 1,
+  "entries": [
+    {
+      "position": 1,
+      "points": 4
+    }
+  ],
+  "mailboxOmitted": true,
+  "localPointsBefore": 8,
+  "localPointsAfter": 8,
+  "globalGamApiPoints": "4",
+  "sourceCountUnchanged": true,
+  "queueHashUnchanged": true,
+  "projectIdPersisted": true,
+  "javascriptHttp": 200,
+  "visualBrowserInspection": false
+}

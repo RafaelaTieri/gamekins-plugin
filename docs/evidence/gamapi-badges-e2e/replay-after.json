@@ -1,0 +1,55 @@
+{
+  "verifiedAt": "2026-11-24T02:30:06.632Z",
+  "points": 4,
+  "rankingHttp": 200,
+  "ranking": [
+    {
+      "position": 1,
+      "points": 4,
+      "isTargetParticipant": true
+    }
+  ],
+  "earnedHttp": 200,
+  "earnedTotal": 1,
+  "earnedBadges": [
+    {
+      "badgeIri": "https://gamapi.dev/projects/gamekins-demo/badges/integration-test",
+      "name": "Gamekins Integration Test",
+      "description": "Insígnia de validação da integração entre Gamekins e GamAPI.",
+      "earnedAt": "2026-11-24T02:29:31.622255+00:00",
+      "statementId": "cd3c000e-9e1c-5013-a774-ddbbc23e3978",
+      "triggerStatementId": "78c32cf5-f8e9-394d-97aa-4f9bed3ae1c0",
+      "projectIri": "https://gamapi.dev/projects/gamekins-demo",
+      "applicationIri": "https://gamapi.dev/applications/gamekins"
+    }
+  ],
+  "pointRewardCount": 2,
+  "pointRewardIds": [
+    "b742bcca-8509-570c-bb96-1d2dc24334fa",
+    "e5d21363-130d-542a-8520-cd6722ac5438"
+  ],
+  "targetRewardId": "e5d21363-130d-542a-8520-cd6722ac5438",
+  "targetRewardCount": 1,
+  "scopedCompletionCount": 2,
+  "grantCount": 1,
+  "grants": [
+    {
+      "id": "cd3c000e-9e1c-5013-a774-ddbbc23e3978",
+      "verb": "https://gamapi.dev/verbs/earned-badge",
+      "badgeIri": "https://gamapi.dev/projects/gamekins-demo/badges/integration-test",
+      "name": {
+        "pt-BR": "Gamekins Integration Test"
+      },
+      "description": {
+        "pt-BR": "Insígnia de validação da integração entre Gamekins e GamAPI."
+      },
+      "actorMatches": true,
+      "contextMatches": true,
+      "triggerStatementId": "78c32cf5-f8e9-394d-97aa-4f9bed3ae1c0",
+      "timestamp": "2026-11-24T02:29:31.622255+00:00"
+    }
+  ],
+  "queueSha256": "1fb05415af4c8205be0b6361d79c78758f0893ade85cd99d556c041540a6534d",
+  "statementSha256": "099f642fe4fca47498523694cde25c1031594d91b38de574d4e722e0f498724a",
+  "queueStatus": "SENT"
+}

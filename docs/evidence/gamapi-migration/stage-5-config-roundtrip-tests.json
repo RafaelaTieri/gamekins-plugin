@@ -1,0 +1,78 @@
+{
+  "verifiedAtUtc": "2026-11-27T16:51:27.123951+00:00",
+  "result": "PASS",
+  "scope": "Configuration persistence only; temporary JenkinsRule form editing, Save/Apply, configRoundtrip, XML reload, reflection and readonly live validator probes. No live configuration writes or restart.",
+  "diagnosis": "Loaded real descriptor lacks the six Stage 5 validator methods while latest workspace code supports all six and passes explicit form persistence tests; stale loaded classes with updated resources in development HPL mode.",
+  "productionChangesRequired": false,
+  "productionFilesCompared": 339,
+  "productionFilesUnchanged": true,
+  "liveProtectedFilesCompared": 4,
+  "liveUserXmlConfigurationAndQueueUnchanged": true,
+  "jvmPassed": 16,
+  "jvmFailures": 0,
+  "jvmErrors": 0,
+  "reports": [
+    {
+      "suite": "GamApiChallengeConfigurationTest",
+      "cases": 5,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "GamApiJobPropertyTest",
+      "cases": 9,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "XApiMigrationContractTest",
+      "cases": 2,
+      "failures": 0,
+      "errors": 0
+    }
+  ],
+  "liveReadOnlyValidatorProbes": [
+    {
+      "field": "MethodCoverageChallengeIri",
+      "status": 200,
+      "redirected": false,
+      "contentType": "text/html;charset=utf-8"
+    },
+    {
+      "field": "ClassCoverageChallengeIri",
+      "status": 404
+    },
+    {
+      "field": "LineCoverageChallengeIri",
+      "status": 404
+    },
+    {
+      "field": "BranchCoverageChallengeIri",
+      "status": 404
+    },
+    {
+      "field": "TestChallengeIri",
+      "status": 404
+    },
+    {
+      "field": "BuildChallengeIri",
+      "status": 404
+    },
+    {
+      "field": "MutationChallengeIri",
+      "status": 404
+    }
+  ],
+  "temporaryCurrentCodeValidators": "All six returned HTTP 200",
+  "jenkinsVersion": "2.426.1",
+  "hplReferencesWorkspaceResourcesAndClasses": true,
+  "runtimeUpdateRequired": true,
+  "restartOrDeploymentPerformed": false,
+  "filesModified": [
+    "src/test/kotlin/org/gamekins/gamapi/GamApiChallengeConfigurationTest.kt",
+    "docs/gamapi-reward-migration.md"
+  ],
+  "evidenceFile": "docs/evidence/gamapi-migration/stage-5-config-roundtrip-tests.json",
+  "command": "mvn 'kotlin:test-compile@test-compile' surefire:test '-Dtest=GamApiChallengeConfigurationTest,GamApiJobPropertyTest,XApiMigrationContractTest' '-Djacoco.skip=true'",
+  "log": "target/gamapi-form-fix-tests.log"
+}

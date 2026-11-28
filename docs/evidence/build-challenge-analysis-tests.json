@@ -1,0 +1,157 @@
+{
+  "verifiedAtUtc": "2026-11-27T21:17:49.957049+00:00",
+  "result": "PASS",
+  "branch": "feat/gamapi-integration",
+  "mode": "Read-only diagnosis and manual plan. No real builds or HTTP replays performed.",
+  "productionModified": false,
+  "modifiedProductionFiles": [],
+  "productionFilesCompared": 340,
+  "liveFilesCompared": 4,
+  "liveFilesUnchanged": true,
+  "createdFiles": [
+    "docs/build-challenge-e2e-plan.md",
+    "docs/evidence/build-challenge-analysis-tests.json"
+  ],
+  "knownEqualityHashDefect": true,
+  "equalityDefectBlocksObservedScenario": false,
+  "productionFixApplied": false,
+  "semanticTarget": "One outstanding project repair task per participant/project collection. Build.isSolved accepts SUCCESS regardless of branch or recovery author. A branch-scoped identity alone would change deduplication policy.",
+  "futureIntrinsicIdentityIfSeparatelyAuthorized": [
+    "BuildChallenge type",
+    "parameters.projectName"
+  ],
+  "observed": {
+    "jenkinsVersion": "2.426.1",
+    "gamekinsActivated": true,
+    "integrationEnabled": true,
+    "testerParticipates": true,
+    "configuredBranchSpec": "*/gamapi-e2e",
+    "headAuthorMapsToTester": true,
+    "persistedMatchingAuthCandidates": 1,
+    "activeBuildChallenges": 0,
+    "storedBuildChallenges": 0,
+    "rejectedBuildChallenges": 0,
+    "completedBuildChallenges": 1,
+    "lastCompletedSolved": 1795131636476,
+    "cooldownMillis": 604800000,
+    "cooldownBoundaryUtc": "2026-11-26T23:40:36.476+00:00",
+    "cooldownExpiredAtInspection": true,
+    "baseUrl": "http://localhost:3000",
+    "applicationIri": "https://gamapi.dev/applications/gamekins",
+    "projectIri": "https://gamapi.dev/projects/gamekins-demo",
+    "buildChallengeIri": "https://gamapi.dev/challenges/build-challenge",
+    "reportedLastBuild": 32,
+    "reportedJunitTests": 10,
+    "reportedGamApiPoints": 24,
+    "gamApiPointsQueried": false,
+    "remoteCatalogQueried": false,
+    "existingBuilder": "Windows batch: copies existing App sources/tests and calls mvn clean verify",
+    "existingPublishers": [
+      "org.gamekins.GamePublisher"
+    ]
+  },
+  "coreInspection": {
+    "evidence": "target/build-challenge-jenkins-bytecode.txt",
+    "gamePublisherNeedsAfterFinalized": true,
+    "coreCleanupDispatchesAfterFinalizedPublishers": true,
+    "realFailedBuildExecuted": false
+  },
+  "tests": {
+    "suites": 7,
+    "cases": 68,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1,
+    "passed": 67
+  },
+  "mavenConsoleSummary": {
+    "tests": 67,
+    "passed": 67,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "countMethod": "Actual XML testcase/failure/error/skipped node counts; XML includes one legacy disabled scenario not counted in the console total. Both show 67 passed.",
+  "commands": [
+    "mvn '-Dtest=BuildChallengeTest,ChallengeFactoryTest,GamApiAdditionalTypesTest,XApiMigrationContractTest,XApiStatementMapperTest,GamApiJobPropertyTest,GamApiMigrationRecoveryTest' '-Djacoco.skip=true' test"
+  ],
+  "logs": [
+    "target/build-challenge-analysis-tests.log"
+  ],
+  "reports": [
+    {
+      "suite": "org.gamekins.challenge.BuildChallengeTest",
+      "cases": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "org.gamekins.challenge.ChallengeFactoryTest",
+      "cases": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    },
+    {
+      "suite": "org.gamekins.gamapi.GamApiAdditionalTypesTest",
+      "cases": 30,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "org.gamekins.gamapi.GamApiJobPropertyTest",
+      "cases": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "org.gamekins.gamapi.GamApiMigrationRecoveryTest",
+      "cases": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "org.gamekins.gamapi.XApiMigrationContractTest",
+      "cases": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "org.gamekins.gamapi.XApiStatementMapperTest",
+      "cases": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "excluded": "GamApiCompletionRecorderTest has scheduled build/real-service URL; not selected. Full regression not repeated because production and test code are unchanged.",
+  "sourceInspected": [
+    "src/main/kotlin/org/gamekins/challenge/BuildChallenge.kt",
+    "src/main/kotlin/org/gamekins/challenge/ChallengeFactory.kt",
+    "src/main/kotlin/org/gamekins/GamePublisher.kt",
+    "src/main/kotlin/org/gamekins/util/PublisherUtil.kt",
+    "src/main/kotlin/org/gamekins/util/GitUtil.kt",
+    "src/main/kotlin/org/gamekins/gamapi/GamApiCompletionRecorder.kt",
+    "src/main/kotlin/org/gamekins/gamapi/XApiStatementMapper.kt",
+    "GamAPI ChallengePrismaGateway/GetChallengePointsUseCase/CreateStatementUseCase/StatementsController/Prisma schema (read only)"
+  ],
+  "manualPlan": {
+    "controlledFailure": "Append a second Windows batch build step after the existing Maven step; echo marker then exit /b 1.",
+    "restore": "Remove only that temporary second step; keep existing Maven/copy commands, SCM, publisher and history intact.",
+    "httpIdempotency": "Only after SENT, replay the original immutable statementJson with its original statementId once; never rewrite queue/source or fabricate payload.",
+    "executed": false
+  },
+  "limitations": [
+    "Remote Challenge/Application/Project/ProjectChallenge state and reward R were not queried; manual preflight required.",
+    "Post-failure publisher behavior inspected in core bytecode; no actual build was scheduled to reproduce it.",
+    "Generation also accepts non-SUCCESS outcomes other than FAILURE; original behavior left unchanged.",
+    "Cooldown checks last completed list entry per user/project, inclusive seven-day boundary; no clock/history changes permitted.",
+    "Build completion has no branch, author, commit-change or failed-build-number guard; keep job/HEAD stable for this E2E.",
+    "Existing equality/hash inconsistency is documented, not fixed because it does not block the observed E2E and the task restricts implementation to blockers."
+  ]
+}

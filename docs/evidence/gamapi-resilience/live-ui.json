@@ -1,0 +1,13 @@
+{
+  "verifiedAt": "2026-11-24T03:19:09.921Z",
+  "category": "real services, read-only, no outage injection",
+  "endpointHttp": 200,
+  "htmlHttp": 200,
+  "pointsState": "AVAILABLE",
+  "points": "4",
+  "rankingState": "AVAILABLE",
+  "rankingEntries": 1,
+  "badgesState": "AVAILABLE",
+  "badges": 1,
+  "visualBrowserInspection": false
+}
