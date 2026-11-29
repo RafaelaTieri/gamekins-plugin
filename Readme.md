@@ -112,8 +112,10 @@ simultaneous current (stored) challenges and quests, the allowance to send chall
 searched and the configuration for PIT.
 
 #### Execution
-If configured correctly, Gamekins is executed after each run of the project. Every output of the plugin, including error
-messages, will be logged at the end of the **Console Output** of the run.
+If configured correctly, Gamekins is executed after each run of the project. Output produced during build processing,
+including error messages, is logged in the run's **Console Output**. Periodic GamiRecord source reconciliation and
+publication run asynchronously; their output is recorded in the **Gamekins GamiRecord source reconciliation** task log,
+independently of the build console.
 
 #### Leaderboard
 After activating Gamekins, a new entry named **Leaderboard** on the left side panel of the project is displayed. It

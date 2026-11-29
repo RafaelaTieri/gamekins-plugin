@@ -9,7 +9,8 @@ Este é um guia operacional para **uma instalação nova e isolada**, sem migra�
 XStream, aliases de nomes antigos ou importação da fila histórica. Os sete E2Es e
 33 pontos anteriores pertencem à antiga GamAPI; não validam este novo contrato.
 Consulte as [notas da refatoração](gamirecord-integration.md) para o contrato atual,
-isolamento dos testes e a validação ainda necessária em uma nova instalação.
+isolamento dos testes e a distinção entre a validação automatizada, o E2E manual
+informado em 28/11/2026 e as evidências ainda pendentes dessa execução.
 
 ## Pré-requisitos conferidos
 

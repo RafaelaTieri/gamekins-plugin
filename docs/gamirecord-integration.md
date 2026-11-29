@@ -1,7 +1,8 @@
 # Gamekins + GamiRecord — refatoração do contrato
 
-Estado da refatoração: 28/11/2026. Branch feat/gamapi-integration, sem renomear branch,
-sem commit/push automático e sem nova execução E2E. As provas com sete tipos, 33 pontos,
+Registro da refatoração de 28/11/2026: executada na então branch feat/gamapi-integration,
+sem renomeá-la, fazer commit/push automático ou executar E2E durante aquela tarefa.
+A branch vigente é feat/gamirecord-integration. As provas com sete tipos, 33 pontos,
 14 conclusões e 13 SENT foram obtidas com **GamAPI**, hoje denominada GamiRecord.
 Elas permanecem [históricas](gamapi-tcc-technical-report.md), sem migração.
 Os resultados da GamiRecord informados pelo proprietário (48 suítes/1.006 testes)
@@ -12,7 +13,8 @@ são antecedentes do backend, não execuções feitas por esta tarefa no plugin.
 Foram lidos, na raiz do repositório GamiRecord:
 src/xapi/domain/xapi.constants.ts, src/statements/application/generate-points-statement.use.case.ts,
 prisma/seed.ts, README.md e docs/API.md, além dos controllers/gateways.
-A pasta local desse checkout ainda se chama gam-api; ela não foi renomeada ou editada.
+Na leitura original, o checkout local ainda se chamava gam-api. O diretório atual é
+GamiRecord; o backend não foi editado pela tarefa de refatoração.
 
 Namespace próprio: **https://github.com/RafaelaTieri/GamiRecord/xapi**.
 
@@ -87,7 +89,8 @@ Diagramas atuais: [arquitetura](diagrams/gamirecord-architecture.md),
 Os arquivos docs/evidence, relatórios e diagramas com prefixo gamapi são evidências
 ou documentos históricos, não interfaces atuais. Notas nos antigos guias remetem
 a esta versão. Não se alteraram resultados, UUIDs ou registros para simular uma
-nova validação. A branch mantém o nome histórico por restrição do proprietário.
+nova validação. O nome histórico da branch foi preservado durante a refatoração;
+a branch vigente passou a ser feat/gamirecord-integration.
 
 ## Testes e compilação
 
@@ -130,6 +133,13 @@ Há teste que cria uma pasta antiga sintética e prova que a nova fila não a l�
 migra ou altera. A única referência antiga esperada em testes funcionais é esse
 nome de diretório, com finalidade explícita de isolamento.
 
+Validação manual E2E informada pelo responsável: **28/11/2026**, abrangendo o fluxo
+Gamekins → GamiRecord → Ralph, conclusões de desafios, statements xAPI, pontuação,
+insígnias e recuperação de eventos pendentes. Não foram localizadas neste repositório
+evidências correspondentes a essa execução; os arquivos em docs/evidence documentam
+a PoC GamAPI. Esse relato é distinto dos testes automatizados acima, sem atribuição
+de builds, UUIDs, totais ou cobertura dos sete tipos à nova execução.
+
 ## Limitações e nova validação
 
 Não foram alteradas dependências, regras do servidor, semântica de desafios ou dados.
@@ -137,7 +147,7 @@ Limites anteriores de entrega ao menos uma vez, snapshot inicial, retenção, id
 por e-mail, cache de 30 segundos, ausência de polling, projectId versus IRI e locks
 de um controlador continuam aplicáveis. Não há certificado de operação em produção.
 
-Para a próxima validação, **ainda não executada**:
+Critérios para uma execução isolada e seu registro documental:
 
 1. Criar uma instalação Jenkins e saída Maven vazias, com dados separados da prova antiga.
 2. Provisionar GamiRecord, PostgreSQL e Ralph isolados, sem apontar para os bancos/LRS antigos.
@@ -150,9 +160,9 @@ Para a próxima validação, **ainda não executada**:
 7. Consultar pontos, badges e ranking e testar reenvio controlado com mesmo UUID/JSON
    somente no ambiente novo. Comparar com o baseline novo, nunca com os 33 pontos antigos.
 
-A execução E2E real será uma etapa posterior. Compilação e testes locais não provam,
-por si só, que o novo ambiente foi configurado ou que os sete tipos já foram
-validados contra a GamiRecord real.
+O registro das evidências da execução manual de 28/11/2026 permanece pendente.
+Compilação e testes locais, por si só, não demonstram cobertura E2E dos sete tipos
+contra a GamiRecord real.
 
 ## Conferência de preservação
 
